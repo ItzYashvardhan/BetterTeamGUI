@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/BetterTeamGUI.iml" filepath="$PROJECT_DIR$/.idea/modules/BetterTeamGUI.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/BetterTeamGUI.main.iml" filepath="$PROJECT_DIR$/.idea/modules/BetterTeamGUI.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/BetterTeamGUI.test.iml" filepath="$PROJECT_DIR$/.idea/modules/BetterTeamGUI.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.iml" filepath="$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.main.iml" filepath="$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.test.iml" filepath="$PROJECT_DIR$/.idea/modules/-1465922496/LimeFrameGUI.test.iml" />
+    </modules>
+  </component>
+</project>

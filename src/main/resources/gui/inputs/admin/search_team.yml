@@ -1,0 +1,19 @@
+main:
+  title: "lang.admin_input_search_team_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_picker_search_team_input:
+  type: LEFT
+  material: OAK_SIGN
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_picker_search_team_output:
+  type: OUTPUT
+  material: OAK_SIGN
+  click:
+    - "[sound] click"
+    - "[run] admin_apply_search_team"

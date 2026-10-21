@@ -6,14 +6,14 @@ main:
     - "template/nav"
 
 confirm:
-  char: "Y"
+  char: 'Y'
   name: "lang.dialog_confirm"
   lore: "lang.dialog_disband_confirm"
   material: LIME_WOOL
   action: "dialog.confirm_disband"
 
 cancel:
-  char: "N"
+  char: 'N'
   name: "lang.dialog_cancel"
   lore: "lang.dialog_disband_cancel"
   material: RED_WOOL

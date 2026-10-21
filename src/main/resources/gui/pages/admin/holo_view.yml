@@ -1,0 +1,39 @@
+main:
+  title: "lang.admin_holo_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". . 1 2 . 3 4 . ."
+    - ". . . . X . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# HOLOGRAM MANAGEMENT
+# ----------------------------------------------------
+admin_holo_score_desc:
+  char: '1'
+  material: DIAMOND
+  action: "admin.holo_score_desc"
+
+admin_holo_score_asc:
+  char: '2'
+  material: DIAMOND_BLOCK
+  action: "admin.holo_score_asc"
+
+admin_holo_bal_desc:
+  char: '3'
+  material: GOLD_INGOT
+  action: "admin.holo_bal_desc"
+
+admin_holo_bal_asc:
+  char: '4'
+  material: GOLD_BLOCK
+  action: "admin.holo_bal_asc"
+
+admin_holo_remove:
+  char: 'X'
+  material: BARRIER
+  action: "admin.holo_remove"

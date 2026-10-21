@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.geysermc.geyser:common:unshaded:2.2.1-SNAPSHOT" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.geysermc.geyser" artifactId="common" version="2.2.1-SNAPSHOT" baseVersion="2.2.1-SNAPSHOT" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.geyser/common/2.2.1-SNAPSHOT/4572bc97874b264ad6449ba9fb3cea634cf8cd4/common-2.2.1-SNAPSHOT-unshaded.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.geyser/common/2.2.1-SNAPSHOT/f81db8402a6f030e8e75bb1ff3d6ea9d129a152/common-2.2.1-SNAPSHOT-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.geyser/common/2.2.1-SNAPSHOT/3096695c6d83e4d459d319d7b9cac7863c6d220b/common-2.2.1-SNAPSHOT-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -3,6 +3,7 @@ package me.justlime.betterTeamGUI
 import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
 import com.tcoded.folialib.FoliaLib
+import me.justlime.betterTeamGUI.admin.TeamAdminManager
 import me.justlime.betterTeamGUI.commands.CommandManager
 import me.justlime.betterTeamGUI.commands.TeamCommandProxy
 import me.justlime.betterTeamGUI.commands.TeamaCommandProxy
@@ -120,6 +121,8 @@ class BetterTeamGUI : JavaPlugin() {
         TeamWarpsManager.registerPopulators()
         TeamLevelsManager.registerPopulators()
         TeamInvitationManager.registerPopulators()
+        TeamAdminManager.registerAll()
+        me.justlime.betterTeamGUI.admin.AdminPickerManager.registerAll()
         injectPlaceholder()
         injectCondition()
     }

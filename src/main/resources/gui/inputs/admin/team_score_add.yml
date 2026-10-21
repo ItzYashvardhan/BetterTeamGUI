@@ -1,0 +1,19 @@
+main:
+  title: "lang.admin_score_add_btn"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_team_score_add_input:
+  type: LEFT
+  material: EXPERIENCE_BOTTLE
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_team_score_add_output:
+  type: OUTPUT
+  material: NETHER_STAR
+  click:
+    - "[sound] click"
+    - "[run] admin_apply_team_score_add"

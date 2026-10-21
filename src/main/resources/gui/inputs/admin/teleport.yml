@@ -1,0 +1,21 @@
+main:
+  title: "lang.admin_input_teleport_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_teleport_input:
+  type: LEFT
+  material: PLAYER_HEAD
+  texture: admin.teleport
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_teleport_output:
+  type: OUTPUT
+  material: PLAYER_HEAD
+  texture: admin.teleport
+  click:
+    - "[player] {cmd.admin} teleport {input}"
+    - "[close]"

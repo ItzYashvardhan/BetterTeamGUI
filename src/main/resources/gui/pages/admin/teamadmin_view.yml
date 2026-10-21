@@ -1,0 +1,102 @@
+main:
+  title: "lang.teamadmin_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". S C U + - T E ."
+    - ". V Y . Z . I . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# ADMIN LIVE OPERATIONAL TOOLS
+# ----------------------------------------------------
+admin_chatspy_on:
+  char: 'S'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_chatspy}' == 'true'"
+  material: PLAYER_HEAD
+  texture: "admin.spy_on"
+  action: "admin.toggle_chatspy"
+
+admin_chatspy_off:
+  char: 'S'
+  priority: 5
+  material: PLAYER_HEAD
+  texture: "admin.spy_off"
+  action: "admin.toggle_chatspy"
+
+admin_chest_claims_on:
+  char: 'C'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_chest_claims}' == 'true'"
+  material: PLAYER_HEAD
+  texture: "admin.claims_on"
+  action: "admin.toggle_chest_claims"
+
+admin_chest_claims_off:
+  char: 'C'
+  priority: 5
+  material: PLAYER_HEAD
+  texture: "admin.claims_off"
+  action: "admin.toggle_chest_claims"
+
+admin_purge:
+  char: 'U'
+  material: PLAYER_HEAD
+  texture: "admin.purge"
+  action: "admin.prompt_purge"
+
+admin_create:
+  char: '+'
+  material: PLAYER_HEAD
+  texture: "admin.create"
+  action: "admin.prompt_create"
+
+admin_disband:
+  char: '-'
+  material: PLAYER_HEAD
+  texture: "admin.disband"
+  action: "admin.prompt_disband"
+
+admin_teleport:
+  char: 'T'
+  material: PLAYER_HEAD
+  texture: "admin.teleport"
+  action: "admin.prompt_teleport"
+
+admin_echest:
+  char: 'E'
+  material: ENDER_CHEST
+  action: "admin.prompt_echest"
+
+# ----------------------------------------------------
+# DIRECTORIES & CONFIG LAUNCHER
+# ----------------------------------------------------
+admin_team_picker_btn:
+  char: 'V'
+  material: PLAYER_HEAD
+  texture: "dashboard.list"
+  action: "admin.open_team_picker"
+
+admin_member_picker_btn:
+  char: 'Y'
+  material: PLAYER_HEAD
+  texture: "admin.chat"
+  action: "admin.open_member_picker"
+
+admin_config_btn:
+  char: 'Z'
+  material: PLAYER_HEAD
+  texture: "admin.general"
+  action: "admin.open_config_view"
+
+admin_server_info:
+  char: 'I'
+  material: PLAYER_HEAD
+  texture: "admin.hub"
+  action: "admin.version_info"

@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.kyori:adventure-platform-bukkit:4.4.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.kyori" artifactId="adventure-platform-bukkit" version="4.4.1" baseVersion="4.4.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-bukkit/4.4.1/7a86b8016918f0aba23d0c69adcd65f78824799/adventure-platform-bukkit-4.4.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-bukkit/4.4.1/7c01a0a2419ada0632ea35783b41d53d430c70a1/adventure-platform-bukkit-4.4.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-bukkit/4.4.1/77e8f83ec9fe6bd2efe45da28afe87c499acb503/adventure-platform-bukkit-4.4.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

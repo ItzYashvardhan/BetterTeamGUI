@@ -1,0 +1,19 @@
+main:
+  title: "lang.admin_money_add_btn"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_team_money_add_input:
+  type: LEFT
+  material: GOLD_INGOT
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_team_money_add_output:
+  type: OUTPUT
+  material: GOLD_BLOCK
+  click:
+    - "[sound] click"
+    - "[run] admin_apply_team_money_add"

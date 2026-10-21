@@ -18,14 +18,14 @@ main:
 # CORE BUTTONS
 # ----------------------------------------------------
 dashboard_leave:
-  char: "L"
-  material: PLAYER_HEAD
+  char: 'L'
+  material: PLAYER_HEA
   texture: "dashboard.leave"
   action: "dashboard.leave"
 
 dashboard_info_with_desc:
   name: "lang.team_name"
-  char: "I"
+  char: 'I'
   lore:
     - "lang.team_desc"
     - " "
@@ -38,7 +38,7 @@ dashboard_info_with_desc:
 
 dashboard_info_without_desc:
   name: "lang.team_name"
-  char: "I"
+  char: 'I'
   priority: 10
   view-requirement:
     - "[condition] '{team_description}' == ''"
@@ -51,49 +51,49 @@ dashboard_info_without_desc:
   action: "dashboard.info"
 
 dashboard_home:
-  char: "H"
+  char: 'H'
   material: PLAYER_HEAD
   texture: "dashboard.home"
   action: "dashboard.home"
 
 dashboard_list:
-  char: "D"
+  char: 'D'
   material: PLAYER_HEAD
   texture: "dashboard.list"
   action: "dashboard.list"
 
 dashboard_allies:
-  char: "A"
+  char: 'A'
   material: PLAYER_HEAD
   texture: "dashboard.allies"
   action: "dashboard.allies"
 
 dashboard_members:
-  char: "M"
+  char: 'M'
   material: PLAYER_HEAD
   texture: "dashboard.members"
   action: "dashboard.members"
 
 dashboard_chest:
-  char: "C"
+  char: 'C'
   material: PLAYER_HEAD
   texture: "dashboard.chest"
-  action: "dashboard.chest"
+  action: "dashboard.team_chest"
 
 dashboard_warps:
-  char: "W"
+  char: 'W'
   material: PLAYER_HEAD
   texture: "dashboard.warps"
   action: "dashboard.warps"
 
 dashboard_money:
-  char: "E"
+  char: 'E'
   material: PLAYER_HEAD
   texture: "dashboard.money"
   action: "dashboard.money"
 
 dashboard_chat_global:
-  char: "T"
+  char: 'T'
   material: PLAYER_HEAD
   texture: "dashboard.chat.global"
   action: "dashboard.chat.global"
@@ -101,7 +101,7 @@ dashboard_chat_global:
     - "[condition] equals '{team_chat}' 'Global Chat'"
 
 dashboard_chat_team:
-  char: "T"
+  char: 'T'
   material: PLAYER_HEAD
   texture: "dashboard.chat.team"
   action: "dashboard.chat.team"
@@ -109,7 +109,7 @@ dashboard_chat_team:
     - "[condition] equals '{team_chat}' 'Team Chat'"
 
 dashboard_chat_ally:
-  char: "T"
+  char: 'T'
   material: PLAYER_HEAD
   texture: "dashboard.chat.ally"
   action: "dashboard.chat.ally"
@@ -118,7 +118,7 @@ dashboard_chat_ally:
 
 
 dashboard_settings:
-  char: "S"
+  char: 'S'
   material: PLAYER_HEAD
   texture: "dashboard.settings"
   action: "dashboard.settings"

@@ -1,17 +1,17 @@
 main:
   title: "lang.list_view_anvil_search_title"
-  label: "lang.list_view_anvil_label"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
 
-left:
-    name: "lang.list_view_anvil_search_input_name"
-    material: PAPER
-    lore: [ "lang.list_view_anvil_search_input_lore" ]
-    action: back
+list_view_search_input:
+  type: LEFT
+  material: OAK_SIGN
+  action: back
 
-output:
-    name: "lang.list_view_anvil_search_output_name"
-    material: ANVIL
-    lore: [ "lang.list_view_anvil_search_output_lore" ]
-    click:
-      - "[run] list_action_search"
-      - "[sound] click "
+list_view_search_output:
+  type: OUTPUT
+  material: OAK_SIGN
+  click:
+    - "[run] list_action_search"
+    - "[sound] click "

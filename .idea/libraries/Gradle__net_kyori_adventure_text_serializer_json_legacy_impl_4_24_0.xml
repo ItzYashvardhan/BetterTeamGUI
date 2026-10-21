@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.kyori:adventure-text-serializer-json-legacy-impl:4.24.0" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.kyori" artifactId="adventure-text-serializer-json-legacy-impl" version="4.24.0" baseVersion="4.24.0" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-text-serializer-json-legacy-impl/4.24.0/602c13674b7cb39143e26c97df0aed658efb8744/adventure-text-serializer-json-legacy-impl-4.24.0.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-text-serializer-json-legacy-impl/4.24.0/36e65627b03a5fc3e54bcaec75d94f2d9bf85061/adventure-text-serializer-json-legacy-impl-4.24.0-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-text-serializer-json-legacy-impl/4.24.0/b5ea9e0d29d79075298008bcec9475f5036b4546/adventure-text-serializer-json-legacy-impl-4.24.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

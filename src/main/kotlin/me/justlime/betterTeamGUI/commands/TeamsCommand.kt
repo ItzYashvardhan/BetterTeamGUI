@@ -25,6 +25,12 @@ class TeamsCommand : CommandExecutor, TabCompleter {
             return true
         }
 
+        if (args[0] == "admin" && sender is Player) {
+            GuiManager.clearHistory(sender.uniqueId)
+            GuiManager.open(sender, "admin/teamadmin_view")
+            return true
+        }
+
         if (args[0] == "open" && args.size > 1 && sender is Player) {
             GuiManager.clearHistory(sender.uniqueId)
             GuiManager.open(sender, args[1])
@@ -33,12 +39,12 @@ class TeamsCommand : CommandExecutor, TabCompleter {
 
 
         if (args[0] == "reload") {
-            GuiDirectoryHandler.reload(BetterTeamGUI.INSTANCE, false)
+            BetterTeamGUI.INSTANCE.setupLimeFrameGUI()
             return CommandService.reload(sender)
         }
 
         if (args[0] == "reset") {
-            GuiDirectoryHandler.reload(BetterTeamGUI.INSTANCE, true)
+            BetterTeamGUI.INSTANCE.setupLimeFrameGUI()
             return CommandService.reload(sender)
         }
 
@@ -66,7 +72,7 @@ class TeamsCommand : CommandExecutor, TabCompleter {
     ): MutableList<String> {
         val list = mutableListOf<String>()
         if (args.size == 1) {
-            list.addAll(listOf("view", "reload", "reset", "open"))
+            list.addAll(listOf("admin", "view", "reload", "reset", "open"))
         } else if (args.size == 2 && args[0] == "open") {
             list.addAll(PageRegistry.getPages().keys)
         }

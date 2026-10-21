@@ -17,8 +17,8 @@ main:
 # NAVIGATION BUTTONS
 # ----------------------------------------------------
 back:
-  display: "lang.button_back"
-  char: "R"
+  display: "lang.back"
+  char: 'R'
   material: PLAYER_HEAD
   texture: "core.back"
   click:
@@ -29,31 +29,31 @@ back:
 # CORE SETTING BUTTONS
 # ----------------------------------------------------
 setting_view_color_picker:
-  char: "C"
+  char: 'C'
   material: PLAYER_HEAD
   texture: "setting.color-picker"
   action: "setting.color-picker"
 
 setting_view_description:
-  char: "D"
+  char: 'D'
   material: PLAYER_HEAD
   texture: "setting.description"
   action: "setting.description"
 
 setting_view_tag:
-  char: "T"
+  char: 'T'
   material: NAME_TAG
   action: "setting.tag"
 
 setting_view_status_open:
-  char: "S"
+  char: 'S'
   material: PLAYER_HEAD
   texture: "setting.status-open"
   action: "setting.status"
 
 setting_view_status_closed:
   display: "lang.setting_view_status_closed"
-  char: "S"
+  char: 'S'
   priority: 10
   material: PLAYER_HEAD
   texture: "setting.status-closed"
@@ -62,14 +62,14 @@ setting_view_status_closed:
     - "[condition] '{team_open}' == 'false'"
 
 setting_view_anchor:
-  char: "A"
+  char: 'A'
   material: PLAYER_HEAD
   texture: "setting.anchor"
   action: "setting.anchor"
 
 setting_view_no_anchor:
   display: "lang.setting_view_no_anchor"
-  char: "A"
+  char: 'A'
   priority: 10
   material: PLAYER_HEAD
   texture: "setting.no-anchor"
@@ -77,24 +77,24 @@ setting_view_no_anchor:
     - "[condition] '{team_has_home}' == 'false'"
 
 setting_view_title:
-  char: "I"
+  char: 'I'
   material: PLAYER_HEAD
   texture: "setting.title"
   action: "setting.title"
 
 setting_view_pvp:
-  char: "V"
+  char: 'V'
   material: IRON_SWORD
   flags: [ HIDE_ATTRIBUTES ]
   action: "setting.pvp"
 
 setting_view_rename:
-  char: "N"
+  char: 'N'
   material: ANVIL
   action: "setting.rename"
 
 setting_view_disband:
-  char: "X"
+  char: 'X'
   material: PLAYER_HEAD
   texture: setting.disband
   action: "setting.disband"

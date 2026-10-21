@@ -6,13 +6,13 @@ main:
     - "template/nav"
   pattern:
     - ". . . . . . . . ."
-    - ". I . . B M A . ."
-    - ". . . . . . . X H"
+    - ". I . . C M A . ."
+    - ". . . . . . . R H"
 
 # Info Item
 team_viewer_info_with_description:
   name: "lang.team_viewer_info_name"
-  char: "I"
+  char: 'I'
   priority: 10
   view-requirement:
     - "[condition] '{team_description}' != ''"
@@ -22,35 +22,35 @@ team_viewer_info_with_description:
     - "lang.team_viewer_info_lore_common"
   material: PLAYER_HEAD
   texture: "team.info"
-  click-sound: gui.team-viewer.info
+  click-sound: gui.team_viewer.info
 
 team_viewer_info_without_description:
   name: "lang.team_viewer_info_name"
-  char: "I"
+  char: 'I'
   priority: 0
   lore:
     - "lang.team_viewer_info_lore_common"
   material: PLAYER_HEAD
   texture: "team.info"
-  click-sound: gui.team-viewer.info
+  click-sound: gui.team_viewer.info
 
   # ----------------------------------------------------
   # CORE BUTTONS
   # ----------------------------------------------------
 team_viewer_balance:
-  char: "B"
+  char: 'C'
   material: PLAYER_HEAD
   texture: "team.balance" # Moved Base64 to texture.yml
-  click-sound: gui.team-viewer.balance
+  click-sound: gui.team_viewer.balance
 
 team_viewer_members:
-  char: "M"
+  char: 'M'
   material: PLAYER_HEAD
   texture: "team.members"
   action: view.members
 
 team_viewer_allies:
-  char: "A"
+  char: 'A'
   material: PLAYER_HEAD
   texture: "team.allies"
   action: view.allies

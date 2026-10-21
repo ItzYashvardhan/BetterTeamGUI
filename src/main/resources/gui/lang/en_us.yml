@@ -15,15 +15,15 @@ messages:
 # ===================================================================
 # GLOBAL BUTTONS
 # ===================================================================
-button_home:
+home:
   - '<aqua>Return to Main Page'
-button_back:
+back:
   - '<yellow>Go Back'
-buttons_next:
+next:
   - '<green>Next'
-buttons_prev:
+prev:
   - '<green>Previous'
-button_no_perm:
+deny:
   - "<red><bold>NO PERMISSION</bold>"
   - "<gray>You do not have permission to</gray>"
   - "<gray>interact with this button.</gray>"
@@ -135,10 +135,868 @@ dashboard_info_without_description:
   - "<yellow>Right-Click</yellow> <gray>to view Team Level</gray>"
 
 # ===================================================================
-# Admin Settings - Page
+# Admin Settings & Control - Pages
 # ===================================================================
-# Main
-teamadmin_title: "<bold><gradient:#FF0000:#AA0000>Team Admin Dashboard</gradient></bold>"
+# Titles
+teamadmin_title: "<bold><gradient:#FF416C:#FF4B2B>Team Admin Control Panel</gradient></bold>"
+admin_config_view_title: "<bold><gradient:#00E5FF:#7C4DFF>BetterTeams Configuration</gradient></bold>"
+admin_combat_title: "<bold><gradient:#FF416C:#FF4B2B>Combat & PvP Settings</gradient></bold>"
+admin_chat_title: "<bold><gradient:#00C9FF:#92FE9D>Chat & Broadcast Settings</gradient></bold>"
+admin_general_title: "<bold><gradient:#F7971E:#FFD200>General Gameplay & Rules</gradient></bold>"
+admin_economy_title: "<bold><gradient:#F37335:#FDC830>Economy & Score Settings</gradient></bold>"
+admin_holo_title: "<bold><gradient:#8A2387:#E94057>Leaderboard Holograms</gradient></bold>"
+admin_chest_title: "<bold><gradient:#4E54C8:#8F94FB>Server Chest Claims</gradient></bold>"
+
+# Dashboard Quick Tools
+admin_chatspy_on:
+  - "<green><b>Chat Spy: ACTIVE</b></green>"
+  - "<gray>You are currently spying on all private team chats.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable chat spy</gray>"
+
+admin_chatspy_off:
+  - "<red><b>Chat Spy: INACTIVE</b></red>"
+  - "<gray>Listen in on private messages across all teams.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable chat spy</gray>"
+
+admin_chest_claims_on:
+  - "<green><b>Server Chest Claims: ENABLED</b></green>"
+  - "<gray>Chest protection is active across the server.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable chest claims server-wide</gray>"
+
+admin_chest_claims_off:
+  - "<red><b>Server Chest Claims: DISABLED</b></red>"
+  - "<gray>Chest protection is temporarily disabled server-wide.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable chest claims server-wide</gray>"
+
+admin_purge:
+  - "<#FF5252><b>Purge Inactive Teams</b></#FF5252>"
+  - "<gray>Delete teams whose members have been inactive.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to specify days of inactivity</gray>"
+
+admin_create:
+  - "<#69F0AE><b>Admin Force Create</b></#69F0AE>"
+  - "<gray>Bypass normal requirements and create a team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to input team name and owner</gray>"
+
+admin_disband:
+  - "<#FF1744><b>Admin Force Disband</b></#FF1744>"
+  - "<gray>Forcefully and permanently delete any team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to pick team to disband</gray>"
+
+admin_teleport:
+  - "<#E040FB><b>Teleport to Team</b></#E040FB>"
+  - "<gray>Instantly teleport to any team home or member.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to pick team to teleport</gray>"
+
+admin_echest:
+  - "<#7C4DFF><b>Inspect Team Enderchest</b></#7C4DFF>"
+  - "<gray>Open and manage any team shared storage.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to pick team to inspect</gray>"
+
+admin_combat_hub:
+  - "<#FF5252><b>Combat & PvP Settings</b></#FF5252>"
+  - "<gray>Configure friendly fire, negative potions,</gray>"
+  - "<gray>collision, and translucent teammate visibility.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open combat settings</gray>"
+
+admin_chat_hub:
+  - "<#40C4FF><b>Chat & Social Settings</b></#40C4FF>"
+  - "<gray>Configure nametag display, color prefixes,</gray>"
+  - "<gray>broadcasts, and private death messages.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open chat settings</gray>"
+
+admin_general_hub:
+  - "<#FFD740><b>General Gameplay & Rules</b></#FFD740>"
+  - "<gray>Configure single-owner, tag enforcement,</gray>"
+  - "<gray>warp passwords, respawn anchors, and limits.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open general settings</gray>"
+
+admin_economy_hub:
+  - "<#FFAB40><b>Economy & Score Settings</b></#FFAB40>"
+  - "<gray>Configure Vault integration, shorthand money,</gray>"
+  - "<gray>and modify team bank balances or scores.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open economy settings</gray>"
+
+admin_holo_hub:
+  - "<#EA80FC><b>Leaderboard Holograms</b></#EA80FC>"
+  - "<gray>Spawn or remove Top Score and Top Balance</gray>"
+  - "<gray>floating holographic displays.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open hologram management</gray>"
+
+admin_reload_btn:
+  - "<#00E676><b>Reload BetterTeams</b></#00E676>"
+  - "<gray>Reload all configuration files and messages</gray>"
+  - "<gray>from disk to apply any changes made above.</gray>"
+  - "<yellow>Tip: Always reload here after changing configs!</yellow>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to reload BetterTeams</gray>"
+
+admin_config_info:
+  - "<#B388FF><b>Configuration Guide</b></#B388FF>"
+  - "<gray>These categories modify plugin settings.</gray>"
+  - "<gray>Unlike live tools in the Admin Panel,</gray>"
+  - "<gray>configuration changes require a reload</gray>"
+  - "<gray>using the green Reload button here.</gray>"
+
+admin_config_btn:
+  - "<#00E5FF><b>Plugin Configuration</b></#00E5FF>"
+  - "<gray>Manage Combat, Chat, General rules,</gray>"
+  - "<gray>Economy, Holograms, and reload configs.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open configuration hub</gray>"
+
+admin_server_info:
+  - "<#B388FF><b>BetterTeams System Overview</b></#B388FF>"
+  - "<gray>Total Teams:</gray> <white>{admin_total_teams}</white>"
+  - "<gray>Total Players:</gray> <white>{admin_total_players}</white>"
+  - "<gray>Vault Integration:</gray> <white>{admin_cfg_useVault}</white>"
+  - "<gray>Chat Spy Active:</gray> <white>{admin_chatspy}</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to print version details</gray>"
+
+admin_browse_teams:
+  - "<#64FFDA><b>Browse All Teams</b></#64FFDA>"
+  - "<gray>View all registered teams in the interactive list.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open team list</gray>"
+
+admin_team_picker_btn:
+  - "<#00FFC7><b>Team Picker Directory</b></#00FFC7>"
+  - "<gray>Search, inspect, and manage every team</gray>"
+  - "<gray>directly from an interactive picker menu.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open team picker</gray>"
+
+admin_member_picker_btn:
+  - "<#FFB300><b>Member Picker Directory</b></#FFB300>"
+  - "<gray>Search, inspect, teleport, and manage</gray>"
+  - "<gray>any player across all server teams.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open member picker</gray>"
+
+# Team & Member Picker Items
+admin_team_picker_item_name: "<bold><gradient:#00E5FF:#00B0FF>{team}</gradient></bold>"
+admin_team_picker_item_lore:
+  - "<gray>Tag:</gray> <white>{team_tag}</white>"
+  - "<gray>Leader:</gray> <white>{team_owner}</white>"
+  - "<gray>Members:</gray> <aqua>{team_size}</aqua><gray>/</gray><white>{team_limit}</white>"
+  - "<gray>Level:</gray> <gold>{team_level}</gold> <dark_gray>|</dark_gray> <gray>Score:</gray> <yellow>{team_score}</yellow>"
+  - "<gray>Balance:</gray> <green>${team_money}</green>"
+  - " "
+  - "{admin_team_action_hint}"
+
+admin_member_picker_item_name: "<bold><gradient:#FFB300:#FFE082>{team_player}</gradient></bold>"
+admin_member_picker_item_lore:
+  - "<gray>Team:</gray> <aqua>{team}</aqua>"
+  - "<gray>Rank:</gray> <yellow>{rank}</yellow>"
+  - "<gray>Status:</gray> {online_status}"
+  - " "
+  - "<yellow>Left</yellow> <gray>Manage Member</gray>"
+  - "<aqua>Right</aqua> <gray>Teleport to Player</gray>"
+  - "<light_purple>Shift</light_purple> <gray>Team Info</gray>"
+
+# Combat Settings
+admin_cfg_combat_on:
+  - "<green><b>Friendly Fire: PREVENTED</b></green>"
+  - "<gray>Teammates cannot harm each other in PvP.</gray>"
+  - "<gray>Current Setting:</gray> <green>true</green>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle friendly fire</gray>"
+
+admin_cfg_combat_off:
+  - "<red><b>Friendly Fire: ALLOWED</b></red>"
+  - "<gray>Teammates can damage each other freely.</gray>"
+  - "<gray>Current Setting:</gray> <red>false</red>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle friendly fire</gray>"
+
+admin_cfg_potions_on:
+  - "<green><b>Negative Potions: BLOCKED</b></green>"
+  - "<gray>Harmful splash potions do not affect teammates.</gray>"
+  - "<gray>Current Setting:</gray> <green>true</green>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle potion effects</gray>"
+
+admin_cfg_potions_off:
+  - "<red><b>Negative Potions: ALLOWED</b></red>"
+  - "<gray>Harmful potions damage teammates normally.</gray>"
+  - "<gray>Current Setting:</gray> <red>false</red>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle potion effects</gray>"
+
+admin_cfg_self_damage_on:
+  - "<green><b>Self Damage: ENABLED</b></green>"
+  - "<gray>Players take damage from their own potions/arrows.</gray>"
+  - "<gray>Current Setting:</gray> <green>true</green>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle self damage</gray>"
+
+admin_cfg_self_damage_off:
+  - "<red><b>Self Damage: PREVENTED</b></red>"
+  - "<gray>Players cannot damage themselves while in a team.</gray>"
+  - "<gray>Current Setting:</gray> <red>false</red>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle self damage</gray>"
+
+admin_cfg_collide_on:
+  - "<green><b>Team Collision: ENABLED</b></green>"
+  - "<gray>Teammates push each other when colliding.</gray>"
+  - "<gray>Current Setting:</gray> <green>true</green>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle collision</gray>"
+
+admin_cfg_collide_off:
+  - "<red><b>Team Collision: DISABLED</b></red>"
+  - "<gray>Teammates can walk through each other smoothly.</gray>"
+  - "<gray>Current Setting:</gray> <red>false</red>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle collision</gray>"
+
+admin_cfg_invisibles_on:
+  - "<green><b>Friendly Invisibility: TRANSLUCENT</b></green>"
+  - "<gray>Invisible teammates appear translucent.</gray>"
+  - "<gray>Current Setting:</gray> <green>true</green>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle invisibility visibility</gray>"
+
+admin_cfg_invisibles_off:
+  - "<red><b>Friendly Invisibility: HIDDEN</b></red>"
+  - "<gray>Invisible teammates are totally invisible.</gray>"
+  - "<gray>Current Setting:</gray> <red>false</red>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle invisibility visibility</gray>"
+
+admin_combat_info:
+  - "<#FF80AB><b>Combat Configuration Guide</b></#FF80AB>"
+  - "<gray>These options control PvP and damage rules</gray>"
+  - "<gray>between members of the same team.</gray>"
+  - "<gray>Click any toggle to switch its value instantly.</gray>"
+
+# Chat & Social Settings
+admin_cfg_display_name:
+  - "<#40C4FF><b>Display Team in Nametag</b></#40C4FF>"
+  - "<gray>Current Mode:</gray> <white><b>{admin_cfg_displayTeamName}</b></white>"
+  - "<gray>Modes: prefix, suffix, false</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to cycle mode</gray>"
+
+admin_cfg_color_name_on:
+  - "<green><b>Color Team Name: ENABLED</b></green>"
+  - "<gray>Team names display using their team color.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable color</gray>"
+
+admin_cfg_color_name_off:
+  - "<red><b>Color Team Name: DISABLED</b></red>"
+  - "<gray>Team names use standard chat color.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable color</gray>"
+
+admin_cfg_log_chat_on:
+  - "<green><b>Log Team Chat: ENABLED</b></green>"
+  - "<gray>Private team chats are logged to console.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable logging</gray>"
+
+admin_cfg_log_chat_off:
+  - "<red><b>Log Team Chat: DISABLED</b></red>"
+  - "<gray>Private team chats are NOT logged to console.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable logging</gray>"
+
+admin_cfg_toggle_chat_on:
+  - "<green><b>Toggle Chat Mode: ENABLED</b></green>"
+  - "<gray>Players can toggle team chat with /team chat.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to require /team chat message</gray>"
+
+admin_cfg_toggle_chat_off:
+  - "<red><b>Toggle Chat Mode: DISABLED</b></red>"
+  - "<gray>Players must provide a message each time.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to allow toggling</gray>"
+
+admin_cfg_announce_join_on:
+  - "<green><b>Announce Join: ENABLED</b></green>"
+  - "<gray>Broadcasts message when player joins team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable broadcast</gray>"
+
+admin_cfg_announce_join_off:
+  - "<red><b>Announce Join: DISABLED</b></red>"
+  - "<gray>Silent joins without server broadcast.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable broadcast</gray>"
+
+admin_cfg_announce_leave_on:
+  - "<green><b>Announce Leave: ENABLED</b></green>"
+  - "<gray>Broadcasts message when player leaves team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable broadcast</gray>"
+
+admin_cfg_announce_leave_off:
+  - "<red><b>Announce Leave: DISABLED</b></red>"
+  - "<gray>Silent leaves without server broadcast.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable broadcast</gray>"
+
+admin_cfg_announce_disband_on:
+  - "<green><b>Announce Disband: ENABLED</b></green>"
+  - "<gray>Broadcasts message when team is disbanded.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable broadcast</gray>"
+
+admin_cfg_announce_disband_off:
+  - "<red><b>Announce Disband: DISABLED</b></red>"
+  - "<gray>Silent disbands without server broadcast.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable broadcast</gray>"
+
+admin_cfg_private_death_on:
+  - "<green><b>Private Deaths: ENABLED</b></green>"
+  - "<gray>Death messages only go to teammates.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to broadcast to everyone</gray>"
+
+admin_cfg_private_death_off:
+  - "<red><b>Private Deaths: DISABLED</b></red>"
+  - "<gray>Death messages broadcast server-wide.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to restrict to teammates</gray>"
+
+admin_cfg_private_name_on:
+  - "<green><b>Private Nametags: ENABLED</b></green>"
+  - "<gray>Nametags are only visible to teammates.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to show to everyone</gray>"
+
+admin_cfg_private_name_off:
+  - "<red><b>Private Nametags: DISABLED</b></red>"
+  - "<gray>Nametags are visible to all players.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to restrict to teammates</gray>"
+
+admin_chat_info:
+  - "<#80D8FF><b>Chat & Broadcast Guide</b></#80D8FF>"
+  - "<gray>Manage communication, nametag visibility,</gray>"
+  - "<gray>server broadcasts, and console monitoring.</gray>"
+
+# General Gameplay & Rules Settings
+admin_cfg_single_owner_on:
+  - "<green><b>Single Owner: ENFORCED</b></green>"
+  - "<gray>Teams can only have exactly ONE owner.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to allow multiple owners</gray>"
+
+admin_cfg_single_owner_off:
+  - "<red><b>Single Owner: DISABLED</b></red>"
+  - "<gray>Teams can have multiple promoted owners.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enforce single owner</gray>"
+
+admin_cfg_enforce_tag_on:
+  - "<green><b>Enforce Tag: ENABLED</b></green>"
+  - "<gray>Teams must define a tag during creation.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to make tag optional</gray>"
+
+admin_cfg_enforce_tag_off:
+  - "<red><b>Enforce Tag: DISABLED</b></red>"
+  - "<gray>Teams can be created without a tag.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to require tag on creation</gray>"
+
+admin_cfg_allow_pass_on:
+  - "<green><b>Warp Passwords: ALLOWED</b></green>"
+  - "<gray>Teams can password-protect private warps.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable warp passwords</gray>"
+
+admin_cfg_allow_pass_off:
+  - "<red><b>Warp Passwords: BLOCKED</b></red>"
+  - "<gray>All warps are open to all teammates freely.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to allow warp passwords</gray>"
+
+admin_cfg_ally_chests_on:
+  - "<green><b>Ally Chest Access: ALLOWED</b></green>"
+  - "<gray>Allied teams can open each other chests.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to restrict to team only</gray>"
+
+admin_cfg_ally_chests_off:
+  - "<red><b>Ally Chest Access: BLOCKED</b></red>"
+  - "<gray>Only claiming team can open their chests.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to allow allies access</gray>"
+
+admin_cfg_no_tp_on:
+  - "<green><b>Coordinates Only Mode: ENABLED</b></green>"
+  - "<gray>/team home sends coordinates instead of teleporting.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable real teleportation</gray>"
+
+admin_cfg_no_tp_off:
+  - "<red><b>Coordinates Only Mode: DISABLED</b></red>"
+  - "<gray>/team home teleports players directly.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable coordinates-only</gray>"
+
+admin_cfg_anchor_enable_on:
+  - "<green><b>Team Respawn Anchor: ENABLED</b></green>"
+  - "<gray>Players can respawn at their team home.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to disable team respawns</gray>"
+
+admin_cfg_anchor_enable_off:
+  - "<red><b>Team Respawn Anchor: DISABLED</b></red>"
+  - "<gray>Players respawn at world spawn or bed.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enable team respawns</gray>"
+
+admin_cfg_anchor_check_on:
+  - "<green><b>Require Manual Anchor: ENABLED</b></green>"
+  - "<gray>Players must run /team anchor to respawn at home.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to make automatic for all</gray>"
+
+admin_cfg_anchor_check_off:
+  - "<red><b>Require Manual Anchor: DISABLED</b></red>"
+  - "<gray>All teammates automatically respawn at team home.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to require manual anchor</gray>"
+
+admin_cfg_max_team_len:
+  - "<#FFD54F><b>Max Team Name Length</b></#FFD54F>"
+  - "<gray>Current Limit:</gray> <white>{admin_cfg_maxTeamLength} characters</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_cfg_min_team_len:
+  - "<#FFD54F><b>Min Team Name Length</b></#FFD54F>"
+  - "<gray>Current Limit:</gray> <white>{admin_cfg_minTeamLength} characters</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_cfg_max_tag_len:
+  - "<#FFD54F><b>Max Team Tag Length</b></#FFD54F>"
+  - "<gray>Current Limit:</gray> <white>{admin_cfg_maxTagLength} characters</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_cfg_ally_limit:
+  - "<#FFD54F><b>Max Allies Limit</b></#FFD54F>"
+  - "<gray>Current Limit:</gray> <white>{admin_cfg_allyLimit} allies</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_cfg_invite_expiry:
+  - "<#FFD54F><b>Invite Expiration Duration</b></#FFD54F>"
+  - "<gray>Current Duration:</gray> <white>{admin_cfg_invite} seconds</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_cfg_tp_delay:
+  - "<#FFD54F><b>Teleport Delay Countdown</b></#FFD54F>"
+  - "<gray>Current Delay:</gray> <white>{admin_cfg_tpDelay} seconds</white>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to edit value</gray>"
+
+admin_general_info:
+  - "<#FFE082><b>Rules & Gameplay Guide</b></#FFE082>"
+  - "<gray>Configure team size constraints, naming limits,</gray>"
+  - "<gray>warp restrictions, and respawn mechanics.</gray>"
+
+# Economy & Score Settings
+admin_cfg_vault_on:
+  - "<green><b>Vault Economy: ENABLED</b></green>"
+  - "<gray>Teams have shared bank balances linked to Vault.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle Vault economy</gray>"
+
+admin_cfg_vault_off:
+  - "<red><b>Vault Economy: DISABLED</b></red>"
+  - "<gray>Team banks and balances are disabled.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to toggle Vault economy</gray>"
+
+admin_cfg_short_money_on:
+  - "<green><b>Short Money Display: ENABLED</b></green>"
+  - "<gray>Balances format compactly (e.g. 1.5M, 25.0K).</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to show full decimal amounts</gray>"
+
+admin_cfg_short_money_off:
+  - "<red><b>Short Money Display: DISABLED</b></red>"
+  - "<gray>Balances format with full decimal numbers.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to use shorthand format</gray>"
+
+admin_money_set_btn:
+  - "<#FFD54F><b>Set Team Balance</b></#FFD54F>"
+  - "<gray>Override the balance of any team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enter team amount</gray>"
+
+admin_money_add_btn:
+  - "<#81C784><b>Give Money to Team</b></#81C784>"
+  - "<gray>Deposit funds into any team bank.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enter team amount</gray>"
+
+admin_score_set_btn:
+  - "<#4FC3F7><b>Set Team Score</b></#4FC3F7>"
+  - "<gray>Override the leaderboard score of any team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enter team amount</gray>"
+
+admin_score_add_btn:
+  - "<#BA68C8><b>Add Score to Team</b></#BA68C8>"
+  - "<gray>Award score points to any team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to enter team amount</gray>"
+
+admin_economy_info:
+  - "<#FFE082><b>Economy & Score Guide</b></#FFE082>"
+  - "<gray>Manage Vault economy integration, compact money</gray>"
+  - "<gray>formatting, and modify team bank balances or scores.</gray>"
+
+# Hologram Settings
+admin_holo_score_desc:
+  - "<#4FC3F7><b>Create Score Hologram (Top First)</b></#4FC3F7>"
+  - "<gray>Spawns a floating leaderboard showing top score teams.</gray>"
+  - "<gray>Order: Highest to Lowest (Descending)</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to spawn at current position</gray>"
+
+admin_holo_score_asc:
+  - "<#29B6F6><b>Create Score Hologram (Lowest First)</b></#29B6F6>"
+  - "<gray>Spawns a floating leaderboard showing lowest score teams.</gray>"
+  - "<gray>Order: Lowest to Highest (Ascending)</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to spawn at current position</gray>"
+
+admin_holo_bal_desc:
+  - "<#FFD54F><b>Create Balance Hologram (Top First)</b></#FFD54F>"
+  - "<gray>Spawns a floating leaderboard showing richest teams.</gray>"
+  - "<gray>Order: Highest to Lowest (Descending)</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to spawn at current position</gray>"
+
+admin_holo_bal_asc:
+  - "<#FFCA28><b>Create Balance Hologram (Lowest First)</b></#FFCA28>"
+  - "<gray>Spawns a floating leaderboard showing poorest teams.</gray>"
+  - "<gray>Order: Lowest to Highest (Ascending)</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to spawn at current position</gray>"
+
+admin_holo_remove:
+  - "<#E53935><b>Remove Nearest Hologram</b></#E53935>"
+  - "<gray>Deletes the closest BetterTeams leaderboard hologram.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to remove nearest hologram</gray>"
+
+# Chest Claims Settings
+admin_chest_claim_tool:
+  - "<#66BB6A><b>Admin Enable Claims</b></#66BB6A>"
+  - "<gray>Re-enable chest claiming across the entire server.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to run command</gray>"
+
+admin_chest_remove_tool:
+  - "<#EF5350><b>Remove Targeted Chest Claim</b></#EF5350>"
+  - "<gray>Unclaims the chest you are currently looking at.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to remove targeted claim</gray>"
+
+admin_chest_info:
+  - "<#90CAF9><b>Chest Claims Guide</b></#90CAF9>"
+  - "<gray>Control chest protection mechanics server-wide or</gray>"
+  - "<gray>manage specific chest claims directly.</gray>"
+
+# Team & Member Picker Views
+admin_team_picker_title: "<bold><gradient:#00C9FF:#92FE9D>Team Picker Directory ({admin_team_count})</gradient></bold>"
+admin_team_picker_search_title: "<bold><gradient:#00C9FF:#92FE9D>Teams matching: \"{admin_team_search}\" ({admin_team_count})</gradient></bold>"
+admin_team_picker_item_name: "<b><{team_color}>{team}</{team_color}></b> <gray>({team_size}/{team_limit})</gray>"
+admin_team_picker_item_lore:
+  - "<gray>Owner:</gray> <white>{team_owner}</white>"
+  - "<gray>Tag:</gray> <white>{team_tag}</white>"
+  - "<gray>Level:</gray> <#D6BA5B>{team_level}</#D6BA5B> <gray>| Score:</gray> <#D6BA5B>{team_score}</#D6BA5B>"
+  - "<gray>Bank:</gray> <green>{team_money}</green>"
+  - " "
+  - "{admin_team_action_hint}"
+
+admin_member_picker_title: "<bold><gradient:#F7971E:#FFD200>Member Picker Directory ({admin_member_count})</gradient></bold>"
+admin_member_picker_search_title: "<bold><gradient:#F7971E:#FFD200>Members matching: \"{admin_member_search}\" ({admin_member_count})</gradient></bold>"
+admin_member_picker_item_name: "<b><yellow>{team_player}</yellow></b> <gray>({rank})</gray>"
+admin_member_picker_item_lore:
+  - "<gray>Team:</gray> <white>{team}</white>"
+  - "<gray>Rank:</gray> <yellow>{rank}</yellow>"
+  - "<gray>Status:</gray> <white>{online_status}</white>"
+  - " "
+  - "<yellow>Left-Click</yellow> <gray>to manage member</gray>"
+  - "<aqua>Right-Click</aqua> <gray>to teleport to player</gray>"
+  - "<light_purple>Shift-Click</light_purple> <gray>to view team</gray>"
+
+admin_picker_search:
+  - "<#00FFC7><b>Search by Name</b></#00FFC7>"
+  - "<gray>Filter the directory list by name.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to type search query</gray>"
+
+admin_picker_clear_search:
+  - "<#FF5252><b>Clear Search Filter</b></#FF5252>"
+  - "<gray>Remove active search filter and show all.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to reset</gray>"
+
+# Team Action View
+admin_team_action_title: "<bold><gradient:#00C9FF:#92FE9D>Managing Team: {admin_selected_team}</gradient></bold>"
+admin_team_action_info_name: "<b>{admin_selected_team}</b>"
+admin_team_action_info_lore:
+  - "<gray>Owner:</gray> <white>{admin_selected_team_owner}</white>"
+  - "<gray>Members:</gray> <white>{admin_selected_team_members}</white>"
+  - "<gray>Bank:</gray> <green>{admin_selected_team_money}</green>"
+  - "<gray>Score:</gray> <#D6BA5B>{admin_selected_team_score}</#D6BA5B>"
+admin_team_action_tp_home:
+  - "<aqua><b>Teleport to Team Home</b></aqua>"
+  - "<gray>Teleport to this team home location.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to teleport</gray>"
+admin_team_action_echest:
+  - "<light_purple><b>Open Team Enderchest</b></light_purple>"
+  - "<gray>View and modify shared team storage.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to open</gray>"
+admin_team_action_set_money:
+  - "<gold><b>Set Team Balance</b></gold>"
+  - "<gray>Override bank balance for this team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to set balance</gray>"
+admin_team_action_set_score:
+  - "<#4FC3F7><b>Set Team Score</b></#4FC3F7>"
+  - "<gray>Override score for this team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to set score</gray>"
+admin_team_action_view_members:
+  - "<green><b>View Team Members</b></green>"
+  - "<gray>Browse all members in this team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to view members</gray>"
+admin_team_action_disband:
+  - "<red><b>Disband This Team</b></red>"
+  - "<gray>Permanently delete this team.</gray>"
+  - " "
+  - "<red>Click to disband</red>"
+
+# Member Action View
+admin_member_action_title: "<bold><gradient:#F7971E:#FFD200>Managing Player: {admin_selected_member}</gradient></bold>"
+admin_member_action_info_name: "<b>{admin_selected_member}</b>"
+admin_member_action_info_lore:
+  - "<gray>Team:</gray> <white>{admin_selected_member_team}</white>"
+  - "<gray>Rank:</gray> <yellow>{admin_selected_member_rank}</yellow>"
+  - "<gray>Status:</gray> <white>{admin_selected_member_status}</white>"
+admin_member_action_tp:
+  - "<aqua><b>Teleport to Player</b></aqua>"
+  - "<gray>Teleport directly to this player.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to teleport</gray>"
+admin_member_action_promote:
+  - "<green><b>Promote Player</b></green>"
+  - "<gray>Promote player to next higher rank.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to promote</gray>"
+admin_member_action_demote:
+  - "<#FFB300><b>Demote Player</b></#FFB300>"
+  - "<gray>Demote player to lower rank.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to demote</gray>"
+admin_member_action_kick:
+  - "<red><b>Kick from Team</b></red>"
+  - "<gray>Remove player from their team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to kick</gray>"
+admin_member_action_ban:
+  - "<dark_red><b>Ban from Team</b></dark_red>"
+  - "<gray>Ban player from joining their team.</gray>"
+  - " "
+  - "<yellow>Click</yellow> <gray>to ban</gray>"
+
+# Search Anvils
+admin_input_search_team_title: "<bold>Search Team by Name</bold>"
+admin_picker_search_team_input:
+  - "<green><b>Enter Team Name</b></green>"
+  - "<gray>Type a team name to filter</gray>"
+admin_picker_search_team_output:
+  - "<green><b>Search Teams</b></green>"
+  - "<gray>Click to filter directory</gray>"
+
+admin_input_search_member_title: "<bold>Search Player by Name</bold>"
+admin_picker_search_member_input:
+  - "<green><b>Enter Player Name</b></green>"
+  - "<gray>Type a player name to filter</gray>"
+admin_picker_search_member_output:
+  - "<green><b>Search Players</b></green>"
+  - "<gray>Click to filter directory</gray>"
+
+
+# ===================================================================
+# Admin Anvil Inputs
+# ===================================================================
+# Titles
+admin_input_purge_title: "<bold><gradient:#FF5252:#FF1744>Purge Inactive Teams</gradient></bold>"
+admin_input_create_title: "<bold><gradient:#69F0AE:#00E676>Admin Create Team</gradient></bold>"
+admin_input_disband_title: "<bold><gradient:#FF1744:#D50000>Admin Disband Team</gradient></bold>"
+admin_input_teleport_title: "<bold><gradient:#E040FB:#AA00FF>Teleport To Team</gradient></bold>"
+admin_input_echest_title: "<bold><gradient:#7C4DFF:#651FFF>Inspect Team Enderchest</gradient></bold>"
+admin_input_money_set_title: "<bold><gradient:#FFD54F:#FFB300>Set Team Money</gradient></bold>"
+admin_input_money_add_title: "<bold><gradient:#81C784:#4CAF50>Add Team Money</gradient></bold>"
+admin_input_score_set_title: "<bold><gradient:#4FC3F7:#0288D1>Set Team Score</gradient></bold>"
+admin_input_score_add_title: "<bold><gradient:#BA68C8:#8E24AA>Add Team Score</gradient></bold>"
+admin_input_cfg_team_len_title: "<bold>Max Team Name Length</bold>"
+admin_input_cfg_min_team_len_title: "<bold>Min Team Name Length</bold>"
+admin_input_cfg_tag_len_title: "<bold>Max Team Tag Length</bold>"
+admin_input_cfg_title_len_title: "<bold>Max Title Length</bold>"
+admin_input_cfg_ally_limit_title: "<bold>Max Allies Limit</bold>"
+admin_input_cfg_invite_expiry_title: "<bold>Invite Expiry (Seconds)</bold>"
+admin_input_cfg_tp_delay_title: "<bold>Teleport Delay (Seconds)</bold>"
+
+# Purge
+admin_purge_input:
+  - "<red><b>Days Inactive</b></red>"
+  - "<gray>Enter the inactivity threshold in days.</gray>"
+admin_purge_output:
+  - "<green><b>Confirm Purge</b></green>"
+  - "<gray>Click to delete inactive teams.</gray>"
+
+# Create
+admin_create_input:
+  - "<green><b>Team & Owner</b></green>"
+  - "<gray>Enter: TeamName OwnerPlayer</gray>"
+admin_create_output:
+  - "<green><b>Confirm Creation</b></green>"
+  - "<gray>Click to force create this team.</gray>"
+
+# Disband
+admin_disband_input:
+  - "<red><b>Target Team</b></red>"
+  - "<gray>Enter team name to disband</gray>"
+admin_disband_output:
+  - "<red><b>Confirm Disband</b></red>"
+  - "<gray>Click to permanently delete team.</gray>"
+
+# Teleport
+admin_teleport_input:
+  - "<light_purple><b>Target Team</b></light_purple>"
+  - "<gray>Enter team name to teleport to</gray>"
+admin_teleport_output:
+  - "<green><b>Teleport Now</b></green>"
+  - "<gray>Click to warp to team location.</gray>"
+
+# Echest
+admin_echest_input:
+  - "<blue><b>Target Team</b></blue>"
+  - "<gray>Enter team name to inspect chest</gray>"
+admin_echest_output:
+  - "<green><b>Open Storage</b></green>"
+  - "<gray>Click to view and edit team echest.</gray>"
+
+# Money Set
+admin_money_set_input:
+  - "<gold><b>Team & Amount</b></gold>"
+  - "<gray>Enter: TeamName Amount</gray>"
+admin_money_set_output:
+  - "<green><b>Apply Balance</b></green>"
+  - "<gray>Click to set team bank balance.</gray>"
+
+# Money Add
+admin_money_add_input:
+  - "<gold><b>Team & Amount</b></gold>"
+  - "<gray>Enter: TeamName Amount</gray>"
+admin_money_add_output:
+  - "<green><b>Add Balance</b></green>"
+  - "<gray>Click to deposit money into team bank.</gray>"
+
+# Score Set
+admin_score_set_input:
+  - "<aqua><b>Team & Score</b></aqua>"
+  - "<gray>Enter: TeamName Score</gray>"
+admin_score_set_output:
+  - "<green><b>Apply Score</b></green>"
+  - "<gray>Click to override team leaderboard score.</gray>"
+
+# Score Add
+admin_score_add_input:
+  - "<aqua><b>Team & Score</b></aqua>"
+  - "<gray>Enter: TeamName Score</gray>"
+admin_score_add_output:
+  - "<green><b>Add Score</b></green>"
+  - "<gray>Click to award points to team score.</gray>"
+
+# Config Numeric Setters
+admin_cfg_max_team_len_input:
+  - "<yellow><b>Max Team Name Length</b></yellow>"
+  - "<gray>Current: {admin_cfg_maxTeamLength} characters</gray>"
+admin_cfg_max_team_len_output:
+  - "<green><b>Save Limit</b></green>"
+  - "<gray>Click to update maximum team name length.</gray>"
+
+admin_cfg_min_team_len_input:
+  - "<yellow><b>Min Team Name Length</b></yellow>"
+  - "<gray>Current: {admin_cfg_minTeamLength} characters</gray>"
+admin_cfg_min_team_len_output:
+  - "<green><b>Save Limit</b></green>"
+  - "<gray>Click to update minimum team name length.</gray>"
+
+admin_cfg_max_tag_len_input:
+  - "<yellow><b>Max Team Tag Length</b></yellow>"
+  - "<gray>Current: {admin_cfg_maxTagLength} characters</gray>"
+admin_cfg_max_tag_len_output:
+  - "<green><b>Save Limit</b></green>"
+  - "<gray>Click to update maximum tag length.</gray>"
+
+admin_cfg_max_title_len_input:
+  - "<yellow><b>Max Title Length</b></yellow>"
+  - "<gray>Current: {admin_cfg_maxTitleLength} characters</gray>"
+admin_cfg_max_title_len_output:
+  - "<green><b>Save Limit</b></green>"
+  - "<gray>Click to update maximum title length.</gray>"
+
+admin_cfg_ally_limit_input:
+  - "<yellow><b>Max Allies Limit</b></yellow>"
+  - "<gray>Current: {admin_cfg_allyLimit} allies</gray>"
+admin_cfg_ally_limit_output:
+  - "<green><b>Save Limit</b></green>"
+  - "<gray>Click to update max allies limit.</gray>"
+
+admin_cfg_invite_expiry_input:
+  - "<yellow><b>Invite Expiration Duration</b></yellow>"
+  - "<gray>Current: {admin_cfg_invite} seconds</gray>"
+admin_cfg_invite_expiry_output:
+  - "<green><b>Save Duration</b></green>"
+  - "<gray>Click to update invite expiration time.</gray>"
+
+admin_cfg_tp_delay_input:
+  - "<yellow><b>Teleport Delay Countdown</b></yellow>"
+  - "<gray>Current: {admin_cfg_tpDelay} seconds</gray>"
+admin_cfg_tp_delay_output:
+  - "<green><b>Save Delay</b></green>"
+  - "<gray>Click to update teleport delay countdown.</gray>"
+
 
 # ===================================================================
 # pager/team_list - Page
@@ -479,7 +1337,7 @@ invite_view_invited_list_item:
 # invited_players_view - Page
 # ===================================================================
 # Main
-invited_players_view_title: "<bold><gradient:#C45700:#FF7608>{team} Team Invited List</bold>"
+invited_players_view_title: "<bold><gradient:#C45700:#FF7608>Invited Players (0)</bold>"
 
 # Gui
 invited_players_view_item:
@@ -811,7 +1669,7 @@ list_view_anvil_search_title: "<bold>Search Team</bold>"
 # Item
 list_view_search_input:
   - "<green>Enter Team Name</green>"
-  - "<gray>Enter the name of the team you want to search for.</gray>"
+  - "<gray>Enter the name of the team</gray>"
 list_view_search_output:
   - "<green>Search</green>"
   - "<gray>Click to search for the team.</gray>"

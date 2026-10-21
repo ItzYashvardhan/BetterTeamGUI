@@ -1,0 +1,61 @@
+main:
+  title: "lang.admin_team_action_title"
+  rows: 4
+  inherit:
+    - "template/background"
+    - "template/nav"
+  pattern:
+    - ". . . . . . . . ."
+    - ". I . T E $ S M ."
+    - ". . . . . - . . ."
+    - ". . . . . . . . ."
+
+admin_team_action_info:
+  char: 'I'
+  material: PLAYER_HEAD
+  texture: "admin.hub"
+  name: "lang.admin_team_action_info_name"
+  lore: "lang.admin_team_action_info_lore"
+
+admin_team_action_tp_home:
+  char: 'T'
+  material: ENDER_PEARL
+  click:
+    - "[sound] teleport"
+    - "[run] admin_team_action_tp"
+
+admin_team_action_echest:
+  char: 'E'
+  material: ENDER_CHEST
+  click:
+    - "[sound] click"
+    - "[run] admin_team_action_echest"
+
+admin_team_action_set_money:
+  char: '$'
+  material: GOLD_INGOT
+  click:
+    - "[sound] click"
+    - "[run] admin_prompt_team_money_set"
+
+admin_team_action_set_score:
+  char: 'S'
+  material: EXPERIENCE_BOTTLE
+  click:
+    - "[sound] click"
+    - "[run] admin_prompt_team_score_set"
+
+admin_team_action_view_members:
+  char: 'M'
+  material: PLAYER_HEAD
+  texture: "admin.chat"
+  click:
+    - "[sound] click"
+    - "[run] admin_team_action_view_members"
+
+admin_team_action_disband:
+  char: '-'
+  material: RED_CONCRETE
+  click:
+    - "[sound] click"
+    - "[run] admin_team_action_disband"

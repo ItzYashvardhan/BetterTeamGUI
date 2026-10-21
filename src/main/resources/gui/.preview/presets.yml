@@ -1,0 +1,105 @@
+# ====================================================
+# LimeFrame GUI Live Preview - State Presets (Personas)
+# ====================================================
+# Define named state presets and switch between them in
+# the Bedrock toolbar dropdown.
+#
+# View-requirements (e.g. "[condition] '{team}' != ''")
+# and placeholders are dynamically evaluated per preset!
+# ====================================================
+
+active_preset: "leader_in_team"
+
+presets:
+  leader_in_team:
+    label: "Team Leader (Active)"
+    placeholders:
+      player: "Steve"
+      player_name: "Steve"
+      viewer: "Steve"
+      viewer_rank: "Owner"
+      rank: "Admin"
+      team: "Lime"
+      betterteams_name: "Lime"
+      team_name: "Lime"
+      team_color: "green"
+      team_tag: "LIME"
+      team_description: "The official LimeFrame dev team!"
+      team_chat: "Team Chat"
+      team_online: "8/16"
+      team_size: "8"
+      team_limit: "16"
+      team_money: "$15,000"
+      team_score: "1,250"
+      team_level: "5"
+      list_filter: "OPEN_ONLY"
+      list_sort_type: "SCORE"
+      list_sort_order: "DESC"
+      list_dynamic_title: "Teams List"
+      list_search: ""
+      balance: "$5,000"
+      money: "$5,000"
+      page: "1"
+      total_pages: "3"
+
+  solo_player:
+    label: "No Team (Solo Player)"
+    placeholders:
+      player: "Alex"
+      player_name: "Alex"
+      viewer: "Alex"
+      viewer_rank: "Default"
+      rank: "Default"
+      team: "" # Triggers "[condition] '{team}' == ''"
+      betterteams_name: ""
+      team_name: "None"
+      team_color: "gray"
+      team_tag: ""
+      team_description: "" # Triggers "[condition] '{team_description}' == ''"
+      team_chat: "Global Chat"
+      team_online: "0/0"
+      team_size: "0"
+      team_limit: "0"
+      team_money: "$0"
+      team_score: "0"
+      team_level: "0"
+      list_filter: "DEFAULT"
+      list_sort_type: "NAME"
+      list_sort_order: "ASC"
+      list_dynamic_title: "Teams List"
+      list_search: ""
+      balance: "$250"
+      money: "$250"
+      page: "1"
+      total_pages: "1"
+
+  admin_persona:
+    label: "Server Admin (Full Perms)"
+    placeholders:
+      player: "Notch"
+      player_name: "Notch"
+      viewer: "Notch"
+      viewer_rank: "Owner"
+      rank: "Admin"
+      team: "LimeStaff"
+      betterteams_name: "LimeStaff"
+      team_name: "LimeStaff"
+      team_color: "red"
+      team_tag: "STAFF"
+      team_description: "Server Administration Team"
+      team_chat: "Staff Chat"
+      team_online: "12/20"
+      team_size: "12"
+      team_limit: "20"
+      team_money: "$999,999"
+      team_score: "99,999"
+      team_level: "10"
+      list_filter: "ALL"
+      list_sort_type: "SCORE"
+      list_sort_order: "DESC"
+      list_dynamic_title: "Staff Team Overview"
+      list_search: ""
+      balance: "$1,000,000"
+      money: "$1,000,000"
+      page: "1"
+      total_pages: "5"

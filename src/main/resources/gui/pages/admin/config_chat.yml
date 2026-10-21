@@ -1,0 +1,196 @@
+main:
+  title: "lang.admin_chat_title"
+  rows: 5
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". D C L T . . . ."
+    - ". J V X K N . . ."
+    - ". . . . ? . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# DISPLAY TEAM NAME (prefix / suffix / false)
+# ----------------------------------------------------
+admin_cfg_display_name:
+  char: 'D'
+  material: NAME_TAG
+  click:
+    - "[run] admin_cycle_display_name"
+
+# ----------------------------------------------------
+# COLOR TEAM NAME (colorTeamName)
+# ----------------------------------------------------
+admin_cfg_color_name_on:
+  char: 'C'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_colorTeamName}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_color_team_name"
+
+admin_cfg_color_name_off:
+  char: 'C'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_color_team_name"
+
+# ----------------------------------------------------
+# LOG TEAM CHAT (logTeamChat)
+# ----------------------------------------------------
+admin_cfg_log_chat_on:
+  char: 'L'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_logTeamChat}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_log_team_chat"
+
+admin_cfg_log_chat_off:
+  char: 'L'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_log_team_chat"
+
+# ----------------------------------------------------
+# ALLOW TOGGLE CHAT (allowToggleTeamChat)
+# ----------------------------------------------------
+admin_cfg_toggle_chat_on:
+  char: 'T'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_allowToggleTeamChat}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_toggle_chat"
+
+admin_cfg_toggle_chat_off:
+  char: 'T'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_toggle_chat"
+
+# ----------------------------------------------------
+# ANNOUNCE JOIN (announceTeamJoin)
+# ----------------------------------------------------
+admin_cfg_announce_join_on:
+  char: 'J'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_announceTeamJoin}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_join"
+
+admin_cfg_announce_join_off:
+  char: 'J'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_join"
+
+# ----------------------------------------------------
+# ANNOUNCE LEAVE (announceTeamLeave)
+# ----------------------------------------------------
+admin_cfg_announce_leave_on:
+  char: 'V'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_announceTeamLeave}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_leave"
+
+admin_cfg_announce_leave_off:
+  char: 'V'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_leave"
+
+# ----------------------------------------------------
+# ANNOUNCE DISBAND (announceTeamDisband)
+# ----------------------------------------------------
+admin_cfg_announce_disband_on:
+  char: 'X'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_announceTeamDisband}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_disband"
+
+admin_cfg_announce_disband_off:
+  char: 'X'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_announce_disband"
+
+# ----------------------------------------------------
+# PRIVATE DEATH (privateDeath)
+# ----------------------------------------------------
+admin_cfg_private_death_on:
+  char: 'K'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_privateDeath}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_private_death"
+
+admin_cfg_private_death_off:
+  char: 'K'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_private_death"
+
+# ----------------------------------------------------
+# PRIVATE NAMETAG (privateName)
+# ----------------------------------------------------
+admin_cfg_private_name_on:
+  char: 'N'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_privateName}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_private_name"
+
+admin_cfg_private_name_off:
+  char: 'N'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_private_name"
+
+# ----------------------------------------------------
+# CHAT INFO
+# ----------------------------------------------------
+admin_chat_info:
+  char: '?'
+  material: BOOK

@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.geysermc.cumulus:cumulus:1.1.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.geysermc.cumulus" artifactId="cumulus" version="1.1.2" baseVersion="1.1.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.cumulus/cumulus/1.1.2/983b930e030ffb1169331b90b5dab386cd7956cd/cumulus-1.1.2.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.cumulus/cumulus/1.1.2/ad50f34224fc84a1146f5f4bae846c6240d9f5ba/cumulus-1.1.2-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.cumulus/cumulus/1.1.2/4d42258991a4e95035c673b7f3c906a385a5142c/cumulus-1.1.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

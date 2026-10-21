@@ -1,0 +1,20 @@
+main:
+  title: "lang.admin_input_cfg_ally_limit_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_cfg_ally_limit_input:
+  type: LEFT
+  material: IRON_SWORD
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_cfg_ally_limit_output:
+  type: OUTPUT
+  material: IRON_SWORD
+  click:
+    - "[action] admin.set_ally_limit"
+    - "[delay] 5"
+    - "[open] admin/config_general"

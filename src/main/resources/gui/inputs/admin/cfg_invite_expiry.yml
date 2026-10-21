@@ -1,0 +1,20 @@
+main:
+  title: "lang.admin_input_cfg_invite_expiry_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_cfg_invite_expiry_input:
+  type: LEFT
+  material: CLOCK
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_cfg_invite_expiry_output:
+  type: OUTPUT
+  material: CLOCK
+  click:
+    - "[action] admin.set_invite_expiry"
+    - "[delay] 5"
+    - "[open] admin/config_general"

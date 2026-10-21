@@ -1,0 +1,199 @@
+main:
+  title: "lang.admin_general_title"
+  rows: 5
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". O E Z A N K C ."
+    - ". 1 2 3 L I D . ."
+    - ". . . . ? . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# SINGLE OWNER (singleOwner)
+# ----------------------------------------------------
+admin_cfg_single_owner_on:
+  char: 'O'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_singleOwner}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_single_owner"
+
+admin_cfg_single_owner_off:
+  char: 'O'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_single_owner"
+
+# ----------------------------------------------------
+# ENFORCE TAG (enforceTag)
+# ----------------------------------------------------
+admin_cfg_enforce_tag_on:
+  char: 'E'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_enforceTag}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_enforce_tag"
+
+admin_cfg_enforce_tag_off:
+  char: 'E'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_enforce_tag"
+
+# ----------------------------------------------------
+# ALLOW PASSWORD (allowPassword)
+# ----------------------------------------------------
+admin_cfg_allow_pass_on:
+  char: 'Z'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_allowPassword}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_allow_password"
+
+admin_cfg_allow_pass_off:
+  char: 'Z'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_allow_password"
+
+# ----------------------------------------------------
+# ALLOW ALLY CHESTS (allowAllyChests)
+# ----------------------------------------------------
+admin_cfg_ally_chests_on:
+  char: 'A'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_allowAllyChests}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_ally_chests"
+
+admin_cfg_ally_chests_off:
+  char: 'A'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_ally_chests"
+
+# ----------------------------------------------------
+# NO TELEPORT (noTeleport)
+# ----------------------------------------------------
+admin_cfg_no_tp_on:
+  char: 'N'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_noTeleport}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_no_teleport"
+
+admin_cfg_no_tp_off:
+  char: 'N'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_no_teleport"
+
+# ----------------------------------------------------
+# ANCHOR ENABLE (anchor.enable)
+# ----------------------------------------------------
+admin_cfg_anchor_enable_on:
+  char: 'K'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_anchor_enable}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_anchor_enable"
+
+admin_cfg_anchor_enable_off:
+  char: 'K'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_anchor_enable"
+
+# ----------------------------------------------------
+# ANCHOR CHECK (anchor.checkAnchoredPlayer)
+# ----------------------------------------------------
+admin_cfg_anchor_check_on:
+  char: 'C'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_anchor_checkAnchoredPlayer}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_anchor_check"
+
+admin_cfg_anchor_check_off:
+  char: 'C'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_anchor_check"
+
+# ----------------------------------------------------
+# NUMERIC LIMIT SETTERS
+# ----------------------------------------------------
+admin_cfg_max_team_len:
+  char: '1'
+  material: BOOK
+  action: "admin.prompt_max_team_len"
+
+admin_cfg_min_team_len:
+  char: '2'
+  material: BOOK
+  action: "admin.prompt_min_team_len"
+
+admin_cfg_max_tag_len:
+  char: '3'
+  material: NAME_TAG
+  action: "admin.prompt_max_tag_len"
+
+admin_cfg_ally_limit:
+  char: 'L'
+  material: IRON_SWORD
+  action: "admin.prompt_ally_limit"
+
+admin_cfg_invite_expiry:
+  char: 'I'
+  material: CLOCK
+  action: "admin.prompt_invite_expiry"
+
+admin_cfg_tp_delay:
+  char: 'D'
+  material: COMPASS
+  action: "admin.prompt_tp_delay"
+
+# ----------------------------------------------------
+# GENERAL INFO
+# ----------------------------------------------------
+admin_general_info:
+  char: '?'
+  material: BOOK

@@ -8,7 +8,7 @@ import me.justlime.betterTeamGUI.models.enums.SortType
 import me.justlime.betterTeamGUI.models.state.TeamListState
 import net.justlime.limeframegui.manager.GuiManager
 import net.justlime.limeframegui.registry.component.PlaceholderRegistry
-import net.justlime.limeframegui.registry.gui.ButtonRegistry
+import net.justlime.limeframegui.registry.gui.ActionRegistry
 import net.justlime.limeframegui.registry.gui.ListPopulatorRegistry
 import org.bukkit.entity.Player
 import java.util.*
@@ -118,34 +118,34 @@ object TeamListManager {
     // ===================================================================
     private fun registerActions() {
 
-        ButtonRegistry.register("list_action_filter") { response ->
+        ActionRegistry.register("list_action_filter") { response ->
             val state = getState(response.player)
             val nextOrdinal = (state.filter.ordinal + 1) % FilterType.entries.size
             state.filter = FilterType.entries[nextOrdinal]
             GuiManager.open(response.player, GUI_ID, recordHistory = false)
         }
 
-        ButtonRegistry.register("list_action_sort_type") { response ->
+        ActionRegistry.register("list_action_sort_type") { response ->
             val state = getState(response.player)
             val nextOrdinal = (state.sortType.ordinal + 1) % SortType.entries.size
             state.sortType = SortType.entries[nextOrdinal]
             GuiManager.open(response.player, GUI_ID, recordHistory = false)
         }
 
-        ButtonRegistry.register("list_action_sort_order") { response ->
+        ActionRegistry.register("list_action_sort_order") { response ->
             val state = getState(response.player)
             state.sortOrder = if (state.sortOrder == SortOrder.ASC) SortOrder.DESC else SortOrder.ASC
             GuiManager.open(response.player, GUI_ID, recordHistory = false)
         }
 
-        ButtonRegistry.register("list_action_search") { response ->
+        ActionRegistry.register("list_action_search") { response ->
             val state = getState(response.player)
             val query = response.context?.localPlaceholders?.get("input") ?: response.payload
             state.searchQuery = query.takeIf { it.isNotBlank() }
             GuiManager.open(response.player, GUI_ID, recordHistory = false)
         }
 
-        ButtonRegistry.register("list_action_clear_search") { response ->
+        ActionRegistry.register("list_action_clear_search") { response ->
             val state = getState(response.player)
             state.searchQuery = null
             GuiManager.open(response.player, GUI_ID, recordHistory = false)

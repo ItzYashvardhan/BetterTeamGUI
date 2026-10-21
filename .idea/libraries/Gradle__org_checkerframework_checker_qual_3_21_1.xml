@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.checkerframework:checker-qual:3.21.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.checkerframework" artifactId="checker-qual" version="3.21.1" baseVersion="3.21.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.21.1/cfa7c49db84e21f9fd7799584d7d09f28a665db7/checker-qual-3.21.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.21.1/a0121498d90da18379d250681a1f89e4a38a8320/checker-qual-3.21.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.21.1/8c86e2b9223843b613652ca3bf8aa3166bdd9fc3/checker-qual-3.21.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

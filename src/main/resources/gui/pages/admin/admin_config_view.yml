@@ -1,0 +1,64 @@
+main:
+  title: "lang.admin_config_view_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". K M G $ O C . ."
+    - ". . . L . ? . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# CONFIGURATION HUBS
+# ----------------------------------------------------
+admin_combat_hub:
+  char: 'K'
+  material: PLAYER_HEAD
+  texture: "admin.combat"
+  action: "admin.open_combat"
+
+admin_chat_hub:
+  char: 'M'
+  material: PLAYER_HEAD
+  texture: "admin.chat"
+  action: "admin.open_chat"
+
+admin_general_hub:
+  char: 'G'
+  material: PLAYER_HEAD
+  texture: "admin.general"
+  action: "admin.open_general"
+
+admin_economy_hub:
+  char: '$'
+  material: PLAYER_HEAD
+  texture: "admin.economy"
+  action: "admin.open_economy"
+
+admin_holo_hub:
+  char: 'O'
+  material: PLAYER_HEAD
+  texture: "admin.holo"
+  action: "admin.open_holo"
+
+admin_chest_hub:
+  char: 'C'
+  material: PLAYER_HEAD
+  texture: "admin.claims_on"
+  action: "admin.open_chest"
+
+# ----------------------------------------------------
+# RELOAD & HELP
+# ----------------------------------------------------
+admin_reload_btn:
+  char: 'L'
+  material: PLAYER_HEAD
+  texture: "admin.reload"
+  action: "admin.reload"
+
+admin_config_info:
+  char: '?'
+  material: BOOK
+  action: "admin.config_info"

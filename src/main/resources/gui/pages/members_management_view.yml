@@ -14,7 +14,7 @@ main:
 # TARGET INFO
 # ----------------------------------------------------
 members_management_view_player_info:
-  char: "I"
+  char: 'I'
   material: PLAYER_HEAD
   name: "lang.members_management_view_player_info_name"
   lore:
@@ -26,7 +26,7 @@ members_management_view_player_info:
 # CONDITIONAL PROMOTION STACK (Char 'E')
 # ----------------------------------------------------
 members_management_view_promote_owner:
-  char: "E"
+  char: 'E'
   priority: 10
   view-requirement:
     - "[condition] '{rank}' == 'Admin'"
@@ -34,13 +34,13 @@ members_management_view_promote_owner:
   material: PLAYER_HEAD
   glow: false
   texture: "members.promote"
-  click-sound: gui.members-management.promote
+  click-sound: gui.members_management.promote
   action: "members.promote_owner"
 
 # Allows Owners to promote Defaults to Admin
 promote-to-admin-by-owner:
   display: "lang.members_management_view_promote_admin"
-  char: "E"
+  char: 'E'
   priority: 6
   view-requirement:
     - "[condition] '{rank}' == 'Default'"
@@ -48,13 +48,13 @@ promote-to-admin-by-owner:
   material: PLAYER_HEAD
   glow: false
   texture: "members.promote"
-  click-sound: gui.members-management.promote
+  click-sound: gui.members_management.promote
   action: "members.promote_admin"
 
 # Allows Admins to promote Defaults to Admin
 promote-to-admin:
   display: "lang.members_management_view_promote_admin"
-  char: "E"
+  char: 'E'
   priority: 5
   view-requirement:
     - "[condition] '{rank}' == 'Default'"
@@ -62,14 +62,14 @@ promote-to-admin:
   material: PLAYER_HEAD
   glow: false
   texture: "members.promote"
-  click-sound: gui.members-management.promote
+  click-sound: gui.members_management.promote
   action: "members.promote_admin"
 
 # ----------------------------------------------------
 # CONDITIONAL DEMOTION STACK (Char 'D')
 # ----------------------------------------------------
 members_management_view_demote_admin:
-  char: "D"
+  char: 'D'
   priority: 10
   view-requirement:
     - "[condition] '{rank}' == 'Owner'"
@@ -78,11 +78,11 @@ members_management_view_demote_admin:
   material: PLAYER_HEAD
   glow: false
   texture: "members.demote"
-  click-sound: gui.members-management.demote
+  click-sound: gui.members_management.demote
   action: "members.demote_admin"
 
 members_management_view_demote_default:
-  char: "D"
+  char: 'D'
   priority: 5
   view-requirement:
     - "[condition] '{rank}' == 'Admin'"
@@ -90,7 +90,7 @@ members_management_view_demote_default:
   material: PLAYER_HEAD
   glow: false
   texture: "members.demote"
-  click-sound: gui.members-management.demote
+  click-sound: gui.members_management.demote
   action: "members.demote_default"
 
 # ----------------------------------------------------
@@ -98,7 +98,7 @@ members_management_view_demote_default:
 # ----------------------------------------------------
 kick-admin:
   display: "lang.members_management_view_kick"
-  char: "K"
+  char: 'K'
   priority: 10
   view-requirement:
     - "[condition] '{rank}' == 'Admin'"
@@ -109,7 +109,7 @@ kick-admin:
 
 kick-default:
   display: "lang.members_management_view_kick"
-  char: "K"
+  char: 'K'
   priority: 5
   view-requirement:
     - "[condition] '{rank}' == 'Default'"
@@ -119,7 +119,7 @@ kick-default:
 
 ban-admin:
   display: "lang.members_management_view_ban"
-  char: "L"
+  char: 'L'
   priority: 10
   view-requirement:
     - "[condition] '{rank}' == 'Admin'"
@@ -130,7 +130,7 @@ ban-admin:
 
 ban-default:
   display: "lang.members_management_view_ban"
-  char: "L"
+  char: 'L'
   priority: 5
   view-requirement:
     - "[condition] '{rank}' == 'Default'"
@@ -142,25 +142,25 @@ ban-default:
 # FALLBACKS (Priority 1)
 # ----------------------------------------------------
 no-permission-e:
-  char: "E"
+  char: 'E'
   priority: 1
   material: RED_STAINED_GLASS_PANE
   name: " "
 
 no-permission-d:
-  char: "D"
+  char: 'D'
   priority: 1
   material: RED_STAINED_GLASS_PANE
   name: " "
 
 no-permission-k:
-  char: "K"
+  char: 'K'
   priority: 1
   material: RED_STAINED_GLASS_PANE
   name: " "
 
 no-permission-b:
-  char: "L"
+  char: 'L'
   priority: 1
   material: RED_STAINED_GLASS_PANE
   name: " "

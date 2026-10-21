@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.md-5:bungeecord-chat:1.21-R0.4" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.md-5" artifactId="bungeecord-chat" version="1.21-R0.4" baseVersion="1.21-R0.4" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-chat/1.21-R0.4/3e4d85aa534cef7a8732b42f72cee9229d2b3138/bungeecord-chat-1.21-R0.4.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-chat/1.21-R0.4/1880ff96fa859bf274b48a5f984fe948a4b12d68/bungeecord-chat-1.21-R0.4-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-chat/1.21-R0.4/d61cb6bd01a943f6b487d60d993b33b6d886fb9e/bungeecord-chat-1.21-R0.4-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

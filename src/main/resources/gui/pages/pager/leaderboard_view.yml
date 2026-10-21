@@ -19,7 +19,7 @@ main:
 # DYNAMIC LIST SETTINGS
 # ----------------------------------------------------
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "leaderboard_list"
   buffer:
     render-limit: 28
@@ -31,24 +31,24 @@ dynamic_list:
       lore: ["lang.leaderboard_view_item_lore"]
       material: PLAYER_HEAD
       texture: "{player_uuid}"
-      click-sound: gui.leaderboard.team-leaderboard-item
+      click-sound: gui.leaderboard.team_leaderboard_item
 
 prev_page:
-  display: "lang.buttons_prev"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.buttons_next"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"

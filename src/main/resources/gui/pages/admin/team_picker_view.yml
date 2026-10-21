@@ -1,0 +1,65 @@
+main:
+  title: "{admin_team_picker_dynamic_title}"
+  rows: 6
+  inherit:
+    - "template/background"
+    - "template/nav"
+  pattern:
+    - ". . . . . . . . ."
+    - ". L L L L L L L ."
+    - ". L L L L L L L ."
+    - ". L L L L L L L ."
+    - ". L L L L L L L ."
+    - "S X < . . . > . ."
+
+dynamic_list:
+  char: "L"
+  populator_id: "admin_teams_picker"
+  buffer:
+    render-limit: 28
+    margin: 5
+    cleanup-margin: 40
+  templates:
+    team_item:
+      name: "lang.admin_team_picker_item_name"
+      lore: "lang.admin_team_picker_item_lore"
+      material: PLAYER_HEAD
+      left-click:
+        - "[sound] click"
+        - "[run] admin_select_team_left"
+      right-click:
+        - "[sound] click"
+        - "[run] admin_select_team_right"
+      shift-click:
+        - "[sound] click"
+        - "[run] admin_select_team_shift"
+
+admin_picker_search:
+  char: 'S'
+  material: OAK_SIGN
+  click:
+    - "[sound] click"
+    - "[run] admin_action_search_team"
+
+admin_picker_clear_search:
+  char: 'X'
+  material: BARRIER
+  click:
+    - "[sound] click"
+    - "[run] admin_action_clear_team_search"
+
+prev_page:
+  char: '<'
+  material: PLAYER_HEAD
+  texture: "core.prev"
+  click:
+    - "[sound] prev"
+  action: "_prev_page"
+
+next_page:
+  char: '>'
+  material: PLAYER_HEAD
+  texture: "core.next"
+  click:
+    - "[sound] next"
+  action: "_next_page"

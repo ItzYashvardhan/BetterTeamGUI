@@ -6,15 +6,15 @@ main:
     - "template/nav"
 
 confirm:
-  char: "Y"
+  char: 'Y'
   name: "lang.dialog_confirm"
   lore: "lang.dialog_ban_confirm"
   material: LIME_WOOL
   action: "dialog.confirm_ban"
 
 cancel:
-  char: "N"
-  name: "lang.dialog_cancel_name"
-  lore: "lang.dialog_ban_cancel_lore"
+  char: 'N'
+  name: "lang.dialog_cancel"
+  lore: "lang.dialog_ban_cancel"
   material: RED_WOOL
   action: "dialog.cancel"

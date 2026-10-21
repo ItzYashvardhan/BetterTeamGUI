@@ -16,7 +16,7 @@ main:
     - ". . < . . . > . ."
 
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "members_list"
   buffer:
     render-limit: 28
@@ -25,24 +25,24 @@ dynamic_list:
   templates:
     member_view_item:
       material: PLAYER_HEAD
-      click-sound: gui.team-viewer.member-item
+      click-sound: gui.team_viewer.member-item
 
 prev_page:
-  display: "lang.buttons_prev"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.buttons_next"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"

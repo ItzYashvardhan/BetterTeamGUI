@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: net.wesjd:anvilgui:1.10.13-SNAPSHOT" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.wesjd" artifactId="anvilgui" version="1.10.13-SNAPSHOT" baseVersion="1.10.13-SNAPSHOT" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.wesjd/anvilgui/1.10.13-SNAPSHOT/75e3fea38847c15aeb12835592f5d4c03b5e1eb5/anvilgui-1.10.13-SNAPSHOT.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

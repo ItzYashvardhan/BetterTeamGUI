@@ -1,0 +1,18 @@
+main:
+  title: "lang.admin_input_echest_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_echest_input:
+  type: LEFT
+  material: ENDER_CHEST
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_echest_output:
+  type: OUTPUT
+  material: ENDER_CHEST
+  click:
+    - "[player] {cmd.admin} echest {input}"

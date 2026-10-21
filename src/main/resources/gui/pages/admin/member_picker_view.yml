@@ -1,0 +1,65 @@
+main:
+  title: "lang.admin_member_picker_title"
+  rows: 6
+  inherit:
+    - "template/background"
+    - "template/nav"
+  pattern:
+    - ". . . . . . . . ."
+    - ". M M M M M M M ."
+    - ". M M M M M M M ."
+    - ". M M M M M M M ."
+    - ". M M M M M M M ."
+    - "S X < . . . > . ."
+
+dynamic_list:
+  char: "M"
+  populator_id: "admin_members_picker"
+  buffer:
+    render-limit: 28
+    margin: 5
+    cleanup-margin: 40
+  templates:
+    member_item:
+      name: "lang.admin_member_picker_item_name"
+      lore: "lang.admin_member_picker_item_lore"
+      material: PLAYER_HEAD
+      left-click:
+        - "[sound] click"
+        - "[run] admin_select_member"
+      right-click:
+        - "[sound] teleport"
+        - "[run] admin_member_action_tp"
+      shift-click:
+        - "[sound] click"
+        - "[player] {cmd.team} info {team}"
+
+admin_picker_search:
+  char: 'S'
+  material: OAK_SIGN
+  click:
+    - "[sound] click"
+    - "[run] admin_action_search_member"
+
+admin_picker_clear_search:
+  char: 'X'
+  material: BARRIER
+  click:
+    - "[sound] click"
+    - "[run] admin_action_clear_member_search"
+
+prev_page:
+  char: '<'
+  material: PLAYER_HEAD
+  texture: "core.prev"
+  click:
+    - "[sound] prev"
+  action: "_prev_page"
+
+next_page:
+  char: '>'
+  material: PLAYER_HEAD
+  texture: "core.next"
+  click:
+    - "[sound] next"
+  action: "_next_page"

@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.apache.commons:commons-jexl3:3.3" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.apache.commons" artifactId="commons-jexl3" version="3.3" baseVersion="3.3" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-jexl3/3.3/c76b4cfa436c3e79e04806e62656b09968c388ba/commons-jexl3-3.3.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-jexl3/3.3/2d04be994e5e2f34987311048e8d14de991bd502/commons-jexl3-3.3-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-jexl3/3.3/456b21bd71327acb8d324d5a2f08e35c8406e2d2/commons-jexl3-3.3-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

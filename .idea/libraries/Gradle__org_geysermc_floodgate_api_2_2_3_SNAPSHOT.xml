@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: org.geysermc.floodgate:api:2.2.3-SNAPSHOT" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.geysermc.floodgate" artifactId="api" version="2.2.3-SNAPSHOT" baseVersion="2.2.3-SNAPSHOT" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.floodgate/api/2.2.3-SNAPSHOT/405feedbbdeef88f3778c791489f183e365bda25/api-2.2.3-SNAPSHOT.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.floodgate/api/2.2.3-SNAPSHOT/96e6b1f38afcfc0c3a6beff34aade43d009f38af/api-2.2.3-SNAPSHOT-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.geysermc.floodgate/api/2.2.3-SNAPSHOT/8c1bd5f57e7386e0071033b4b9f9e3f570f9ebe/api-2.2.3-SNAPSHOT-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

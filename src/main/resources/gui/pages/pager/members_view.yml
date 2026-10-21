@@ -13,13 +13,13 @@ main:
     - ". L L L L L L L ."
     - ". L L L L L L L ."
     - ". L L L L L L L ."
-    - "B . < . . . > . ."
+    - "A . < . . . > . ."
 
 # ----------------------------------------------------
 # DYNAMIC LIST SETTINGS
 # ----------------------------------------------------
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "members_list"
   buffer:
     render-limit: 28
@@ -51,38 +51,38 @@ dynamic_list:
       action: "members.locked_invite"
 
 prev_page:
-  display: "lang.buttons_prev"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.buttons_next"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"
 
 # ----------------------------------------------------
 # CORE BUTTONS
 # ----------------------------------------------------
 members_view_banlist:
-  char: "B"
+  char: 'A'
   material: PLAYER_HEAD
   texture: "members.ban_list"
-  action: "[open] ban_list"
+  click: "[open] pager/ban_view"
   click-sound: gui.members.ban-list
 
 home:
-  display: "lang.buttons_home"
-  char: "H"
+  display: "lang.home"
+  char: 'H'
   material: PLAYER_HEAD
   texture: "core.home"
   action: "home"

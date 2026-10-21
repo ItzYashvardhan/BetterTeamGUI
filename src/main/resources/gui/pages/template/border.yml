@@ -17,7 +17,7 @@ main:
         - "B P B P B P B P B"
         - "P . . . . . . . P"
         - "B . . . . . . . B"
-        - "P B P B P B P B B"
+        - "P B P B P B P B P"
       5:
         - "B P B P B P B P B"
         - "P . . . . . . . P"
@@ -30,25 +30,25 @@ main:
         - "B . . . . . . . B"
         - "P . . . . . . . P"
         - "B . . . . . . . B"
-        - "B P B P B P B P P"
+        - "P B P B P B P B P"
 
 
 
 background_blue:
   name: " "
-  char: "B"
+  char: 'B'
   material: LIGHT_BLUE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 
 background_purple:
   name: " "
-  char: "P"
+  char: 'P'
   material: PURPLE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 
 background_white:
   name: " "
-  char: "W"
+  char: 'W'
   material: WHITE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 

@@ -1,0 +1,20 @@
+main:
+  title: "lang.admin_input_cfg_tp_delay_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_cfg_tp_delay_input:
+  type: LEFT
+  material: COMPASS
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_cfg_tp_delay_output:
+  type: OUTPUT
+  material: COMPASS
+  click:
+    - "[action] admin.set_tp_delay"
+    - "[delay] 5"
+    - "[open] admin/config_general"

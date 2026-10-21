@@ -1,0 +1,10 @@
+# ====================================================
+# LimeFrame GUI Live Preview - Custom Items & Textures
+# ====================================================
+# Map custom model data, item aliases, or server textures
+# to URLs or custom texture identifiers.
+# ====================================================
+
+custom_items:
+  "custom.sword": "https://textures.minecraft.net/texture/d5c4ee5ce20aed9e33e866c66caa37178606234b3721084bf01d13320fb2eb3f"
+  "dashboard.server_icon": "https://textures.minecraft.net/texture/d5c4ee5ce20aed9e33e866c66caa37178606234b3721084bf01d13320fb2eb3f"

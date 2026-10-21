@@ -1,0 +1,10 @@
+# ====================================================
+# LimeFrame GUI Live Preview - Settings
+# ====================================================
+
+lang:
+  active_locale: "en_US.yml" # Resolves lang.* from gui/lang/en_US.yml
+  show_missing_key_warning: true # Highlights missing lang.* keys in red in the tooltip
+
+interactive_navigation: true # Clicking slot with [open] <page> navigates to that page!
+player_skin: "https://textures.minecraft.net/texture/d5c4ee5ce20aed9e33e866c66caa37178606234b3721084bf01d13320fb2eb3f"

@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.kyori:adventure-platform-facet:4.4.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.kyori" artifactId="adventure-platform-facet" version="4.4.1" baseVersion="4.4.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-facet/4.4.1/be5c9943891ccee0980ac9becb34e50539e42c6b/adventure-platform-facet-4.4.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-facet/4.4.1/d0aaa550da2eebd008d73e21ec6d3e23c8711c58/adventure-platform-facet-4.4.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-facet/4.4.1/9a8b4c8bf65f7a332ca3406ff9e9320c65b5b59e/adventure-platform-facet-4.4.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

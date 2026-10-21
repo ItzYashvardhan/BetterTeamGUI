@@ -1,0 +1,86 @@
+main:
+  title: "lang.admin_economy_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". . V S M + T * ."
+    - ". . . . ? . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# VAULT TOGGLE (useVault)
+# ----------------------------------------------------
+admin_cfg_vault_on:
+  char: 'V'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_useVault}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_vault"
+
+admin_cfg_vault_off:
+  char: 'V'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_vault"
+
+# ----------------------------------------------------
+# SHORT MONEY TOGGLE (useShortMoney)
+# ----------------------------------------------------
+admin_cfg_short_money_on:
+  char: 'S'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_useShortMoney}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_short_money"
+
+admin_cfg_short_money_off:
+  char: 'S'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_short_money"
+
+# ----------------------------------------------------
+# MONEY TOOLS
+# ----------------------------------------------------
+admin_money_set_btn:
+  char: 'M'
+  material: GOLD_INGOT
+  action: "admin.prompt_money_set"
+
+admin_money_add_btn:
+  char: '+'
+  material: GOLD_BLOCK
+  action: "admin.prompt_money_add"
+
+# ----------------------------------------------------
+# SCORE TOOLS
+# ----------------------------------------------------
+admin_score_set_btn:
+  char: 'T'
+  material: DIAMOND
+  action: "admin.prompt_score_set"
+
+admin_score_add_btn:
+  char: '*'
+  material: DIAMOND_BLOCK
+  action: "admin.prompt_score_add"
+
+# ----------------------------------------------------
+# ECONOMY INFO
+# ----------------------------------------------------
+admin_economy_info:
+  char: '?'
+  material: BOOK

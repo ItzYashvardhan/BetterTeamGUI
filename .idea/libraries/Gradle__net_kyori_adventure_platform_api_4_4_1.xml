@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.kyori:adventure-platform-api:4.4.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.kyori" artifactId="adventure-platform-api" version="4.4.1" baseVersion="4.4.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-api/4.4.1/50847f49cb181fdafd0de37459bbe0fb8b1eb972/adventure-platform-api-4.4.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-api/4.4.1/1927d77b41190cbf473d608a542825c43113017e/adventure-platform-api-4.4.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-api/4.4.1/386bf1cb1bb877f11265534c10b3404b7a910793/adventure-platform-api-4.4.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

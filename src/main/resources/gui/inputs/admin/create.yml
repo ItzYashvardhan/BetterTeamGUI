@@ -1,0 +1,22 @@
+main:
+  title: "lang.admin_input_create_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_create_input:
+  type: LEFT
+  material: PLAYER_HEAD
+  texture: admin.create
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_create_output:
+  type: OUTPUT
+  material: PLAYER_HEAD
+  texture: admin.create
+  click:
+    - "[player] {cmd.admin} create {input}"
+    - "[delay] 10"
+    - "[open] admin/teamadmin_view"

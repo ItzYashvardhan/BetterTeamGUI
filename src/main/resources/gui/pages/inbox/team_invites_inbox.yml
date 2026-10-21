@@ -13,7 +13,7 @@ main:
     - ". . < . . . > . ."
 
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "invitation_list"
   buffer:
     render-limit: 28
@@ -38,21 +38,21 @@ dynamic_list:
         - "[refresh]"
 
 prev_page:
-  name: "lang.buttons_prev_name"
-  char: "<"
+  name: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  name: "lang.buttons_next_name"
-  char: ">"
+  name: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"

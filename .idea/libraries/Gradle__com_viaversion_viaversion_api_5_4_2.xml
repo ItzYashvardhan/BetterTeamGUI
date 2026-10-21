@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: com.viaversion:viaversion-api:5.4.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.viaversion" artifactId="viaversion-api" version="5.4.2" baseVersion="5.4.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.viaversion/viaversion-api/5.4.2/3c57e0d9df6583ec5988b051ce37ab9cafd8e9a9/viaversion-api-5.4.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.viaversion/viaversion-api/5.4.2/5b2eec267e77601260873a1210cf1e85d71557a1/viaversion-api-5.4.2-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

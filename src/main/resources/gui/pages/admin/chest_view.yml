@@ -1,0 +1,56 @@
+main:
+  title: "lang.admin_chest_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". . S . C . X . ."
+    - ". . . . ? . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# SERVER-WIDE CLAIMS TOGGLE
+# ----------------------------------------------------
+admin_chest_claims_on:
+  char: 'S'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_chest_claims}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_chest_claims"
+
+admin_chest_claims_off:
+  char: 'S'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_chest_claims"
+
+# ----------------------------------------------------
+# CHEST TOOLS
+# ----------------------------------------------------
+admin_chest_claim_tool:
+  char: 'C'
+  material: CHEST
+  action: "admin.chest_enable"
+
+admin_chest_remove_tool:
+  char: 'X'
+  material: BARRIER
+  click:
+    - "[sound] click"
+    - "[player] {cmd.admin} chest remove"
+    - "[delay] 5"
+    - "[refresh]"
+
+# ----------------------------------------------------
+# CHEST INFO
+# ----------------------------------------------------
+admin_chest_info:
+  char: '?'
+  material: BOOK

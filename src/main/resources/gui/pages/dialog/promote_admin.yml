@@ -6,14 +6,14 @@ main:
     - "template/nav"
 
 confirm:
-  char: "Y"
+  char: 'Y'
   name: "lang.dialog_confirm"
   lore: "lang.dialog_promote_admin_confirm"
   material: LIME_WOOL
   action: "dialog.confirm_admin_promote"
 
 cancel:
-  char: "N"
+  char: 'N'
   name: "lang.dialog_cancel"
   lore: "lang.dialog_promote_admin_cancel"
   material: RED_WOOL

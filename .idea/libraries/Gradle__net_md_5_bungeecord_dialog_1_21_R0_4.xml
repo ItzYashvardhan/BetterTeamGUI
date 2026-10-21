@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.md-5:bungeecord-dialog:1.21-R0.4" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.md-5" artifactId="bungeecord-dialog" version="1.21-R0.4" baseVersion="1.21-R0.4" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-dialog/1.21-R0.4/bdd8df23f3d64ee7442b0976fad96426c67d3a84/bungeecord-dialog-1.21-R0.4.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-dialog/1.21-R0.4/5e906ae0b080fee69f4b59c011f3492cd0c7f077/bungeecord-dialog-1.21-R0.4-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-dialog/1.21-R0.4/b4c52416e129476c0e49d405b0aeacf45a5a90f9/bungeecord-dialog-1.21-R0.4-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

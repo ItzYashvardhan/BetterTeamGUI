@@ -6,14 +6,14 @@ main:
     - "template/nav"
 
 confirm:
-  char: "Y"
+  char: 'Y'
   name: "lang.dialog_confirm"
   lore: "lang.dialog_delete_warp_confirm"
   material: LIME_WOOL
   action: "dialog.confirm_delete_warp"
 
 cancel:
-  char: "N"
+  char: 'N'
   name: "lang.dialog_cancel"
   lore: "lang.dialog_delete_warp_cancel"
   material: RED_WOOL

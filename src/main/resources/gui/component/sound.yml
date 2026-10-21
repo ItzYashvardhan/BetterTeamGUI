@@ -40,11 +40,6 @@ chat:
 next: ITEM.BOOK.PAGE_TURN, 1.4
 prev: ITEM.BOOK.PAGE_TURN, 1.4
 
-anvil-ui:
-  cancel-sound: click, 2.0
-  invalid-sound: BLOCK.BELL.USE, 0.1
-  submit-sound: BLOCK.ANVIL.PLACE, 1.4
-
 
 # GUI Sounds
 gui:
@@ -56,7 +51,7 @@ gui:
     ban-list: click, 1.0
 
   setting:
-    color-picker: click
+    color_picker: click
     description: click
     tag: click
     status: click
@@ -67,44 +62,44 @@ gui:
     rename: click
     disband: click
 
-  members-management:
+  members_management:
     promote: yes-sound
     demote: no-sound
     kick: ENTITY.VILLAGER.HURT, 2.0
     ban: ENTITY.VILLAGER.DEATH, 2.0
 
-  invited-players:
-    invited-player-item: ENTITY.VILLAGER.NO, 2.0
+  invited_players:
+    invited_player_item: ENTITY.VILLAGER.NO, 2.0
 
   leaderboard:
-    team-leaderboard-item: click,2.0
+    team_leaderboard_item: click,2.0
 
-  color-picker:
+  color_picker:
     select: selected
 
   levels:
     default: click
     current: click
     progress: BLOCK.NOTE_BLOCK.IRON_XYLOPHONE, 0.1
-    progress-unlockable: ENTITY.PLAYER.LEVELUP, 0.8
+    progress_unlockable: ENTITY.PLAYER.LEVELUP, 0.8
 
   invite:
-    invite-item: BLOCK.NOTE_BLOCK.PLING, 2.0
-    player-invited-item: BLOCK.NOTE_BLOCK.BASS, 2.0
-    search-item: click
-    invite-player: click
-    invited-list-item: click
+    invite_item: BLOCK.NOTE_BLOCK.PLING, 2.0
+    player_invited_item: BLOCK.NOTE_BLOCK.BASS, 2.0
+    search_item: click
+    invite_player: click
+    invited_list_item: click
 
   dialog:
     confirm: click
     cancel: click
 
   allies:
-    ally-item: trade
-    ally-request-inbox: click
-    ally-request-item: click
+    ally_item: trade
+    ally_request-inbox: click
+    ally_request-item: click
 
-  team-viewer:
+  team_viewer:
     info: BLOCK.NOTE_BLOCK.CHIME, 2.0
     balance: BLOCK.IRON_DOOR.OPEN, 0.1
     members: trade
@@ -120,18 +115,26 @@ gui:
 
 
 # Sample Sounds example for fun
-my-sound:
+my_sound:
   - click
   - click,4d
   - click,10d
 
-my-sound2:
+my_sound2:
   - ENTITY.VILLAGER.TRADE,
   - BLOCK.NOTE_BLOCK.CHIME,10d,2.0p
   - ENTITY.VILLAGER.TRADE,20d
 
-my-sound3:
-  - my-sound
-  - my-sound2
-  - my-sound,12d #Play whole pack after 12d
-  - my-sound2  #Play simultaneously with my-sound
+my_sound3:
+  - my_sound
+  - my_sound2
+  - my_sound,12d #Play whole pack after 12d
+  - my_sound2  #Play simultaneously with my-sound
+
+admin:
+  toggle_on: BLOCK.NOTE_BLOCK.PLING, 2.0
+  toggle_off: BLOCK.NOTE_BLOCK.BASS, 1.0
+  action: UI.BUTTON.CLICK, 1.2
+  reload: BLOCK.BEACON.ACTIVATE, 1.5
+  teleport: ENTITY.ENDERMAN.TELEPORT, 1.2
+

@@ -20,7 +20,7 @@ input:
         click:
           - "[message] <red>That team name is invalid or already taken! Try again."
           - "[sound] block.anvil.place"
-          - "[input] create-team"
+          - "[input] team/create"
 
       else:
         click:
@@ -40,11 +40,7 @@ input:
       else:
         click:
           - "[message] invalid password for {input}"
-          - "[message] lang.invalid_password"
           - "[sound] locked"
-    withdraw:
-      click:
-        - ""
 # ----------------------------------------------------
 # Dialogs
 # ----------------------------------------------------
@@ -229,29 +225,29 @@ members:
     - "[message] <red>This slot is locked! Increase your team level to unlock more member slots."
   ban-list:
     - "[sound] gui.members.ban-list"
-    - "[open] pager/ban_list"
+#    - "[open] pager/ban_list"
   promote_admin:
-    - "[sound] gui.members-management.promote"
+    - "[sound] gui.members_management.promote"
     - "[open] dialog/promote_admin"
   promote_owner:
-    - "[sound] gui.members-management.promote"
+    - "[sound] gui.members_management.promote"
     - "[open] dialog/promote_owner"
   demote_admin:
-    - "[sound] gui.members-management.demote"
+    - "[sound] gui.members_management.demote"
     - "[open] dialog/demote_admin"
   demote_default:
-    - "[sound] gui.members-management.demote"
+    - "[sound] gui.members_management.demote"
     - "[open] dialog/demote_default"
   kick:
-    - "[sound] gui.members-management.kick"
+    - "[sound] gui.members_management.kick"
     - "[open] dialog/kick"
   ban:
-    - "[sound] gui.members-management.ban"
+    - "[sound] gui.members_management.ban"
     - "[open] dialog/ban"
 
 setting:
   color-picker:
-    - "[sound] gui.setting.color-picker"
+    - "[sound] gui.setting.color_picker"
     - "[open] color_picker"
   description:
     - "[sound] gui.setting.description"
@@ -383,10 +379,10 @@ view:
     - "[sound] light_click"
     - "[open] view/team"
   members:
-    - "[sound] gui.team-viewer.members"
+    - "[sound] gui.team_viewer.members"
     - "[open] view/members"
   allies:
-    - "[sound] gui.team-viewer.allies"
+    - "[sound] gui.team_viewer.allies"
     - "[open] view/allies"
 
 warp:
@@ -498,3 +494,182 @@ examples:
             - "[message] <green>Teleporting you to spawn!"
             - "[player] spawn"
             - "[close]"
+
+# ----------------------------------------------------
+# ADMIN CONTROL ACTIONS
+# ----------------------------------------------------
+admin:
+  open_main:
+    - "[sound] click"
+    - "[open] admin/teamadmin_view"
+
+  open_config_view:
+    - "[sound] click"
+    - "[open] admin/admin_config_view"
+
+  config_info:
+    - "[sound] click"
+    - "[message] <aqua>BetterTeams:</aqua> <gray>Modify settings above and click Reload to apply them.</gray>"
+
+  open_combat:
+    - "[sound] click"
+    - "[open] admin/config_combat"
+
+  open_chat:
+    - "[sound] click"
+    - "[open] admin/config_chat"
+
+  open_general:
+    - "[sound] click"
+    - "[open] admin/config_general"
+
+  open_economy:
+    - "[sound] click"
+    - "[open] admin/config_economy"
+
+  open_holo:
+    - "[sound] click"
+    - "[open] admin/holo_view"
+
+  open_chest:
+    - "[sound] click"
+    - "[open] admin/chest_view"
+
+  open_commands:
+    - "[sound] click"
+    - "[open] admin/commands_view"
+
+  open_team_list:
+    - "[sound] click"
+    - "[open] pager/team_list"
+
+  open_team_picker:
+    - "[sound] click"
+    - "[run] admin_intent_team_manage"
+
+  open_member_picker:
+    - "[sound] click"
+    - "[open] admin/member_picker_view"
+
+  toggle_chatspy:
+    - "[sound] click"
+    - "[run] admin_toggle_chatspy"
+
+  toggle_chest_claims:
+    - "[sound] click"
+    - "[run] admin_toggle_chest_claims"
+
+  reload:
+    - "[sound] click"
+    - "[run] admin_reload_betterteams"
+    - "[message] <green>BetterTeams configuration has been reloaded successfully!</green>"
+
+  prompt_purge:
+    - "[sound] light_click"
+    - "[input] admin/purge"
+
+  prompt_create:
+    - "[sound] light_click"
+    - "[input] admin/create"
+
+  prompt_disband:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_disband"
+
+  prompt_teleport:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_teleport"
+
+  prompt_echest:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_echest"
+
+  prompt_money_set:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_money_set"
+
+  prompt_money_add:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_money_add"
+
+  prompt_score_set:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_score_set"
+
+  prompt_score_add:
+    - "[sound] light_click"
+    - "[run] admin_intent_team_score_add"
+
+  prompt_max_team_len:
+    - "[sound] light_click"
+    - "[input] admin/cfg_max_team_length"
+
+  prompt_min_team_len:
+    - "[sound] light_click"
+    - "[input] admin/cfg_min_team_length"
+
+  prompt_max_tag_len:
+    - "[sound] light_click"
+    - "[input] admin/cfg_max_tag_length"
+
+  prompt_max_title_len:
+    - "[sound] light_click"
+    - "[input] admin/cfg_max_title_length"
+
+  prompt_ally_limit:
+    - "[sound] light_click"
+    - "[input] admin/cfg_ally_limit"
+
+  prompt_invite_expiry:
+    - "[sound] light_click"
+    - "[input] admin/cfg_invite_expiry"
+
+  prompt_tp_delay:
+    - "[sound] light_click"
+    - "[input] admin/cfg_tp_delay"
+
+  holo_score_desc:
+    - "[sound] click"
+    - "[player] {cmd.admin} createholo score desc"
+    - "[delay] 5"
+    - "[back]"
+
+  holo_score_asc:
+    - "[sound] click"
+    - "[player] {cmd.admin} createholo score asc"
+    - "[delay] 5"
+    - "[back]"
+
+  holo_bal_desc:
+    - "[sound] click"
+    - "[player] {cmd.admin} createholo bal desc"
+    - "[delay] 5"
+    - "[back]"
+
+  holo_bal_asc:
+    - "[sound] click"
+    - "[player] {cmd.admin} createholo bal asc"
+    - "[delay] 5"
+    - "[back]"
+
+  holo_remove:
+    - "[sound] click"
+    - "[player] {cmd.admin} removeholo"
+    - "[delay] 5"
+    - "[back]"
+
+  chest_enable:
+    - "[sound] click"
+    - "[player] {cmd.admin} chest enableclaims"
+    - "[delay] 5"
+    - "[refresh]"
+
+  chest_disable:
+    - "[sound] click"
+    - "[player] {cmd.admin} chest disableclaims"
+    - "[delay] 5"
+    - "[refresh]"
+
+  version_info:
+    - "[sound] click"
+    - "[player] {cmd.admin} version"

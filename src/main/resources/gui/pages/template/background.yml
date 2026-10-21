@@ -36,19 +36,19 @@ main:
 
 background_R_blue:
   name: "<reset> "
-  char: "B"
+  char: 'B'
   material: LIGHT_BLUE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 
 background_L_purple:
   name: "<reset> "
-  char: "P"
+  char: 'P'
   material: PURPLE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 
 background_white:
   name: "<reset> "
-  char: "W"
+  char: 'W'
   material: WHITE_STAINED_GLASS_PANE
   flags: [ HIDE_ATTRIBUTES, HIDE_ADDITIONAL_TOOLTIP ]
 

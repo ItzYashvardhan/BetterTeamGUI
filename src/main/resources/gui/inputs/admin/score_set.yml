@@ -1,0 +1,20 @@
+main:
+  title: "lang.admin_input_score_set_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_score_set_input:
+  type: LEFT
+  material: DIAMOND
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_score_set_output:
+  type: OUTPUT
+  material: DIAMOND_BLOCK
+  click:
+    - "[player] {cmd.admin} score set {input}"
+    - "[delay] 10"
+    - "[open] admin/config_economy"

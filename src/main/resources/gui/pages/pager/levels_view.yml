@@ -19,7 +19,7 @@ main:
 # DYNAMIC LIST SETTINGS
 # ----------------------------------------------------
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "levels_list"
   buffer:
     render-limit: 28
@@ -94,7 +94,7 @@ dynamic_list:
         - "lang.levels_view_click_rankup"
       material: ORANGE_STAINED_GLASS_PANE
       texture: ""
-      click-sound: gui.levels.progress-unlockable
+      click-sound: gui.levels.progress_unlockable
       action: "level.rankup"
 
     locked:
@@ -108,28 +108,28 @@ dynamic_list:
       click-sound: gui.levels.locked
 
 prev_page:
-  display: "lang.buttons_prev"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.buttons_next"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"
 
 home:
-  display: "lang.buttons_home"
-  char: "H"
+  display: "lang.home"
+  char: 'H'
   material: PLAYER_HEAD
   texture: "texture:core.home"
   action: "home"

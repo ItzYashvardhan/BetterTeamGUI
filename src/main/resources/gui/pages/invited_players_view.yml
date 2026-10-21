@@ -13,7 +13,7 @@ main:
     - ". . < . . . > . ."
 
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "invited_players_list"
   buffer:
     render-limit: 28
@@ -23,20 +23,20 @@ dynamic_list:
     display: "lang.invited_players_view_item"
     material: PLAYER_HEAD
     texture: "{player_uuid}"
-    action: "invite.revoke"
+    action: ""
 
 prev_page:
-  display: "lang.core_prev_page"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 1
   material: PLAYER_HEAD
-  texture: "core.prev_page"
-  action: "core_prev_page"
+  texture: "core.prev"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.core_next_page"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 1
   material: PLAYER_HEAD
-  texture: "core.next_page"
-  action: "core_next_page"
+  texture: "core.next"
+  action: "_next_page"

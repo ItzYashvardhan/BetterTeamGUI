@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.md-5:bungeecord-serializer:1.21-R0.4" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.md-5" artifactId="bungeecord-serializer" version="1.21-R0.4" baseVersion="1.21-R0.4" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-serializer/1.21-R0.4/9ed79a5571e8554fb6621ef0a8ebe8a385467080/bungeecord-serializer-1.21-R0.4.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-serializer/1.21-R0.4/7b25b2b841f08e23a5f2f0e9e9e316e69717f9ad/bungeecord-serializer-1.21-R0.4-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.md-5/bungeecord-serializer/1.21-R0.4/2cde6c42e790e518f4d6e88c8d6572ec6b73149b/bungeecord-serializer-1.21-R0.4-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

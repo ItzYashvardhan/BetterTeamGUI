@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="Gradle: com.github.booksaw.BetterTeams:betterteams:5.1.2" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="com.github.booksaw.BetterTeams" artifactId="betterteams" version="5.1.2" baseVersion="5.1.2" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.github.booksaw.BetterTeams/betterteams/5.1.2/18e83ab335971fa8c11cb97932fd817b97e4e563/betterteams-5.1.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

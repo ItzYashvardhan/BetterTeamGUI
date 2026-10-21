@@ -1,0 +1,22 @@
+main:
+  title: "lang.admin_input_disband_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_disband_input:
+  type: LEFT
+  material: PLAYER_HEAD
+  texture: admin.disband
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_disband_output:
+  type: OUTPUT
+  material: PLAYER_HEAD
+  texture: admin.disband
+  click:
+    - "[player] {cmd.admin} disband {input}"
+    - "[delay] 10"
+    - "[open] admin/teamadmin_view"

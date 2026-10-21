@@ -1,0 +1,22 @@
+main:
+  title: "lang.admin_input_purge_title"
+  label: "lang.label"
+  inherit:
+    - "template/text_style"
+
+admin_purge_input:
+  type: LEFT
+  material: PLAYER_HEAD
+  texture: admin.purge
+  click:
+    - "[sound] click"
+    - "[back]"
+
+admin_purge_output:
+  type: OUTPUT
+  material: PLAYER_HEAD
+  texture: admin.purge
+  click:
+    - "[player] {cmd.admin} purge {input}"
+    - "[delay] 10"
+    - "[open] admin/teamadmin_view"

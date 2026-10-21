@@ -1,0 +1,53 @@
+main:
+  title: "lang.admin_member_action_title"
+  rows: 4
+  inherit:
+    - "template/background"
+    - "template/nav"
+  pattern:
+    - ". . . . . . . . ."
+    - ". I . T + - K X ."
+    - ". . . . . . . . ."
+    - ". . . . . . . . ."
+
+admin_member_action_info:
+  char: 'I'
+  material: PLAYER_HEAD
+  texture: "admin.hub"
+  name: "lang.admin_member_action_info_name"
+  lore: "lang.admin_member_action_info_lore"
+
+admin_member_action_tp:
+  char: 'T'
+  material: ENDER_PEARL
+  click:
+    - "[sound] teleport"
+    - "[run] admin_member_action_tp"
+
+admin_member_action_promote:
+  char: '+'
+  material: EMERALD
+  click:
+    - "[sound] click"
+    - "[run] admin_member_action_promote"
+
+admin_member_action_demote:
+  char: '-'
+  material: REDSTONE
+  click:
+    - "[sound] click"
+    - "[run] admin_member_action_demote"
+
+admin_member_action_kick:
+  char: 'K'
+  material: IRON_BOOTS
+  click:
+    - "[sound] click"
+    - "[run] admin_member_action_kick"
+
+admin_member_action_ban:
+  char: 'X'
+  material: BARRIER
+  click:
+    - "[sound] click"
+    - "[run] admin_member_action_ban"

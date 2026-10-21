@@ -1,0 +1,14 @@
+<component name="libraryTable">
+  <library name="Gradle: net.kyori:adventure-platform-viaversion:4.4.1" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="net.kyori" artifactId="adventure-platform-viaversion" version="4.4.1" baseVersion="4.4.1" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-viaversion/4.4.1/f88d6816a53f4c3a43f76de0a9ee7cd50f5f397f/adventure-platform-viaversion-4.4.1.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-viaversion/4.4.1/af3aa6c5815a2ee85d80bf43c59f50bc1840b29e/adventure-platform-viaversion-4.4.1-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.kyori/adventure-platform-viaversion/4.4.1/c8c474c15c41c2cb80941d4dcb5058b91901926e/adventure-platform-viaversion-4.4.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

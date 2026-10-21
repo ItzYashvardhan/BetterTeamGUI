@@ -18,7 +18,7 @@ main:
 # DYNAMIC LIST SETTINGS
 # ----------------------------------------------------
 dynamic_list:
-  char: "L"
+  char: 'L'
   populator_id: "teams_list"
   buffer:
     render-limit: 28
@@ -77,48 +77,47 @@ dynamic_list:
     invitation-team-item:
       name: "lang.team_name"
       lore:
-        - "lang.list_view_team_item_desc"
+        - "lang.team_common"
         - " "
-        - "lang.list_view_team_item_lore_common"
-        - ""
-        - "lang.list_view_invitation_team_item_lore_accept"
+        - "lang.team_click"
+        - "lang.team_join"
       material: PLAYER_HEAD
       texture: ""
       action: "view.team"
 
 prev_page:
-  display: "lang.buttons_prev"
-  char: "<"
+  display: "lang.prev"
+  char: '<'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.prev"
   click:
     - "[sound] prev"
-  action: "core_prev_page"
+  action: "_prev_page"
 
 next_page:
-  display: "lang.buttons_next"
-  char: ">"
+  display: "lang.next"
+  char: '>'
   priority: 10
   material: PLAYER_HEAD
   texture: "core.next"
   click:
     - "[sound] next"
-  action: "core_next_page"
+  action: "_next_page"
 
 
 # ----------------------------------------------------
 # CORE BUTTONS
 # ----------------------------------------------------
 list_view_search:
-  char: "S"
+  char: 'S'
   material: OAK_SIGN
   click:
     - "[sound] light_click"
     - "[input] team/search"
 
 list_view_clear_search:
-  char: "C"
+  char: 'C'
   material: BARRIER
   click:
     - "[sound] light_click"
@@ -135,7 +134,7 @@ list_view_invitation:
   action: "inbox.team_invites"
 
 list_view_create:
-  char: "H"
+  char: 'H'
   material: PLAYER_HEAD
   texture: "list.create"
   action: "team_list.create"
@@ -144,8 +143,8 @@ list_view_create:
 
 
 home:
-  display: "lang.button_home"
-  char: "H"
+  display: "lang.home"
+  char: 'H'
   material: PLAYER_HEAD
   texture: "core.home"
   action: "home"
@@ -158,33 +157,33 @@ home:
 
 # FILTERS
 list_view_filter_default:
-  char: "F"
+  char: 'F'
   material: HOPPER
-  action: "list_action_filter"
+  action: "_list_action_filter"
   click-sound: "click"
 
 list_view_filter_open:
-  char: "F"
+  char: 'F'
   material: OAK_DOOR
-  action: "list_action_filter"
+  action: "_list_action_filter"
   click-sound: "click"
   priority: 10
   view-requirement:
     - "[condition] '{list_filter}' == 'OPEN_ONLY'"
 
 list_view_filter_online:
-  char: "F"
+  char: 'F'
   material: LIME_DYE
-  action: "list_action_filter"
+  action: "_list_action_filter"
   click-sound: "click"
   priority: 10
   view-requirement:
     - "[condition] '{list_filter}' == 'CURRENTLY_ONLINE'"
 
 list_view_filter_not_full:
-  char: "F"
+  char: 'F'
   material: CHEST
-  action: "list_action_filter"
+  action: "_list_action_filter"
   click-sound: "click"
   priority: 10
   view-requirement:
@@ -193,33 +192,33 @@ list_view_filter_not_full:
 
 # SORT TYPES
 list_view_sort_money:
-  char: "T"
+  char: 'T'
   material: SUNFLOWER
-  action: "list_action_sort_type"
+  action: "_list_action_sort_type"
   click-sound: "click"
 
 list_view_sort_score:
-  char: "T"
+  char: 'T'
   material: NETHER_STAR
-  action: "list_action_sort_type"
+  action: "_list_action_sort_type"
   click-sound: "click"
   priority: 10
   view-requirement:
     - "[condition] '{list_sort_type}' == 'SCORE'"
 
 list_view_sort_level:
-  char: "T"
+  char: 'T'
   material: EXPERIENCE_BOTTLE
-  action: "list_action_sort_type"
+  action: "_list_action_sort_type"
   click-sound: "click"
   priority: 10
   view-requirement:
     - "[condition] '{list_sort_type}' == 'LEVEL'"
 
 list_view_sort_members:
-  char: "T"
+  char: 'T'
   material: PLAYER_HEAD
-  action: "list_action_sort_type"
+  action: "_list_action_sort_type"
   click-sound: "click"
   priority: 10
   view-requirement:
@@ -228,15 +227,15 @@ list_view_sort_members:
 
 # SORT ORDER
 list_view_sort_asc:
-  char: "O"
+  char: 'O'
   material: LEVER
-  action: "list_action_sort_order"
+  action: "_list_action_sort_order"
   click-sound: "click"
 
 list_view_sort_desc:
-  char: "O"
+  char: 'O'
   material: REDSTONE_TORCH
-  action: "list_action_sort_order"
+  action: "_list_action_sort_order"
   click-sound: "click"
   priority: 10
   view-requirement:
@@ -244,6 +243,6 @@ list_view_sort_desc:
 
 no-invitation:
   display: "lang.list_view_no_invitation"
-  char: "i"
+#  char: 'i'
   material: CHEST
-  click-sound: gui.list.invitation
+  click-sound: click

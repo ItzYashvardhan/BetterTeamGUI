@@ -1,0 +1,70 @@
+# ====================================================
+# LimeFrame GUI Live Preview - Dynamic List Populators
+# ====================================================
+# Provides realistic mock datasets for 'dynamic_list'
+# populator IDs, populating pattern slots (e.g. char 'L').
+# ====================================================
+
+teams_list:
+  count: 128
+  template: "pager_team_item"
+  mock_items:
+    - team_name: "<green>LimeTeam"
+      team_level: "10"
+      team_size: "12"
+      team_score: "8,450"
+      team_description: "The official LimeFrame dev team!"
+      texture: "dashboard.home"
+    - team_name: "<red>CrimsonGuard"
+      team_level: "7"
+      team_size: "6"
+      team_score: "4,200"
+      team_description: "Hardcore PvP enthusiasts"
+      texture: "dashboard.warps"
+    - team_name: "<aqua>AquaKnights"
+      team_level: "4"
+      team_size: "3"
+      team_score: "1,850"
+      team_description: "Ocean builders and explorers"
+      texture: "dashboard.allies"
+    - team_name: "<gold>SolarEmpire"
+      team_level: "9"
+      team_size: "15"
+      team_score: "7,900"
+      team_description: "Prosperity through unity"
+      texture: "dashboard.info"
+    - team_name: "<light_purple>ShadowCovenant"
+      team_level: "6"
+      team_size: "8"
+      team_score: "3,600"
+      team_description: "Operating from the shadows"
+      texture: "dashboard.info"
+
+members_list:
+  count: 8
+  template: "pager_member_item"
+  mock_items:
+    - player: "Steve"
+      player_name: "Steve"
+      member_rank: "Leader"
+      member_kills: "142"
+      member_deaths: "18"
+      member_joined: "2024-01-15"
+    - player: "Alex"
+      player_name: "Alex"
+      member_rank: "Admin"
+      member_kills: "98"
+      member_deaths: "24"
+      member_joined: "2024-02-01"
+    - player: "Notch"
+      player_name: "Notch"
+      member_rank: "Founder"
+      member_kills: "999"
+      member_deaths: "0"
+      member_joined: "2023-11-20"
+    - player: "Jeb_"
+      player_name: "Jeb_"
+      member_rank: "Member"
+      member_kills: "45"
+      member_deaths: "32"
+      member_joined: "2024-03-10"

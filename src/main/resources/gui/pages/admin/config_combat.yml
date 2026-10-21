@@ -1,0 +1,123 @@
+main:
+  title: "lang.admin_combat_title"
+  rows: 4
+  inherit:
+    - template/background
+    - template/nav
+  pattern:
+    - ". . . . . . . . ."
+    - ". . F O S C I . ."
+    - ". . . . ? . . . ."
+    - ". . . . . . . . ."
+
+# ----------------------------------------------------
+# FRIENDLY FIRE (disableCombat)
+# ----------------------------------------------------
+admin_cfg_combat_on:
+  char: 'F'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_disableCombat}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_combat"
+
+admin_cfg_combat_off:
+  char: 'F'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_combat"
+
+# ----------------------------------------------------
+# NEGATIVE POTIONS (disablePotions)
+# ----------------------------------------------------
+admin_cfg_potions_on:
+  char: 'O'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_disablePotions}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_potions"
+
+admin_cfg_potions_off:
+  char: 'O'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_potions"
+
+# ----------------------------------------------------
+# SELF DAMAGE (playerDamageSelf)
+# ----------------------------------------------------
+admin_cfg_self_damage_on:
+  char: 'S'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_playerDamageSelf}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_self_damage"
+
+admin_cfg_self_damage_off:
+  char: 'S'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_self_damage"
+
+# ----------------------------------------------------
+# COLLISION (collide)
+# ----------------------------------------------------
+admin_cfg_collide_on:
+  char: 'C'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_collide}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_collide"
+
+admin_cfg_collide_off:
+  char: 'C'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_collide"
+
+# ----------------------------------------------------
+# INVISIBILITY (canSeeFriendlyInvisibles)
+# ----------------------------------------------------
+admin_cfg_invisibles_on:
+  char: 'I'
+  priority: 10
+  view-requirement:
+    - "[condition] '{admin_cfg_canSeeFriendlyInvisibles}' == 'true'"
+  material: LIME_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_invisibles"
+
+admin_cfg_invisibles_off:
+  char: 'I'
+  priority: 5
+  material: GRAY_DYE
+  click:
+    - "[sound] click"
+    - "[run] admin_toggle_invisibles"
+
+# ----------------------------------------------------
+# COMBAT INFO
+# ----------------------------------------------------
+admin_combat_info:
+  char: '?'
+  material: BOOK

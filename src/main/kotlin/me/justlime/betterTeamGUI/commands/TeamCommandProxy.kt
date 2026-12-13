@@ -1,9 +1,9 @@
 package me.justlime.betterTeamGUI.commands
 
 import me.justlime.betterTeamGUI.BetterTeamGUI
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.utilities.ConsoleMessage
 import me.justlime.betterTeamGUI.utilities.TeamService
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.enums.AnsiColor
 import net.justlime.limeframegui.manager.GuiManager
 import net.justlime.limeframegui.registry.component.SoundRegistry
@@ -26,7 +26,7 @@ class TeamCommandProxy(name: String, private val originalCommand: Command) :
         //If it's a player running "/team" (booksaw original command) with no arguments
         if (args.isEmpty() && sender is Player) {
             val soundPack = SoundRegistry.get("open-gui")
-            foliaLib.scheduler.runNextTick {
+            sender.runOnEntity {
 //                GuiSound.playPack(sender,soundPack)
                 GuiManager.open(sender,"dashboard_view")
             }

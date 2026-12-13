@@ -2,8 +2,8 @@ package me.justlime.betterTeamGUI.commands
 
 import com.booksaw.betterTeams.Team
 import me.justlime.betterTeamGUI.BetterTeamGUI
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.utilities.ConsoleMessage
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.enums.AnsiColor
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -68,7 +68,7 @@ object CommandService {
 //            sendMessage(sender, msg)
             return
         }
-        foliaLib.scheduler.runNextTick {
+        sender.runOnEntity {
 //            GUIManager.openTeamViewerGUI(sender, teamToView)
         }
 

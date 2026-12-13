@@ -2,10 +2,10 @@ package me.justlime.betterTeamGUI.gui.pages
 
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamDialogItem
 import me.justlime.betterTeamGUI.utilities.TeamService
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.type.ChestGUI
 import org.bukkit.entity.Player
@@ -85,10 +85,10 @@ fun teamDeleteWarpDialog(setting: GuiSetting, warpName: String) = ChestGUI(setti
     if (confirmItem != null) {
         setItem(confirmItem) { clickEvent ->
             (clickEvent.whoClicked as? Player)?.let { p ->
-                TeamService.delWarp(clickEvent.whoClicked as Player, warpName)
-                foliaLib.scheduler.runLater(Runnable {
-                    GUIManager.openTeamWarpGUI(clickEvent.whoClicked as Player)
-                }, 2)
+                TeamService.delWarp(p, warpName)
+                p.runOnEntityLater(2) {
+                    GUIManager.openTeamWarpGUI(p)
+                }
             }
         }
     }
@@ -189,9 +189,9 @@ fun teamPromoteToOwnerDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer) 
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.promote(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(4) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 4)
+                }
             }
         }
     }
@@ -228,9 +228,9 @@ fun teamPromoteToAdminDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer) 
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.promote(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(2) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 2)
+                }
             }
         }
     }
@@ -267,9 +267,9 @@ fun teamDemoteToAdminDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer) =
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.demote(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(2) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 2)
+                }
             }
         }
     }
@@ -306,9 +306,9 @@ fun teamDemoteToDefaultDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer)
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.demote(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(2) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 2)
+                }
             }
         }
     }
@@ -345,9 +345,9 @@ fun teamKickDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer) = ChestGUI
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.kick(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(2) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 2)
+                }
                 (targetTeamPlayer.player as? Player)?.let {
                     GUIManager.closeInventory(it)
                 }
@@ -387,9 +387,9 @@ fun teamBanDialog(setting: GuiSetting, targetTeamPlayer: TeamPlayer) = ChestGUI(
             (clickEvent.whoClicked as? Player)?.let { p ->
                 TeamService.ban(p, targetTeamPlayer)
                 val team = Team.getTeam(p.name) ?: return@let
-                foliaLib.scheduler.runLater(Runnable {
+                p.runOnEntityLater(2) {
                     GUIManager.openTeamMemberManagementGUI(p, targetTeamPlayer, team)
-                }, 2)
+                }
             }
         }
     }
@@ -447,4 +447,3 @@ fun teamNeutralDialog(setting: GuiSetting, targetTeam: Team) = ChestGUI(setting)
         }
     }
 }
-

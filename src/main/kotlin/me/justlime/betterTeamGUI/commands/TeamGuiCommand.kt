@@ -3,8 +3,8 @@ package me.justlime.betterTeamGUI.commands
 import com.booksaw.betterTeams.CommandResponse
 import com.booksaw.betterTeams.commands.SubCommand
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.models.GuiSound
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -20,7 +20,7 @@ class TeamGuiCommand : SubCommand() {
                 return CommandResponse(true)
             }
             val finalSound = GuiSound.loadSound(sound)
-            foliaLib.scheduler.runNextTick {
+            sender.runOnEntity {
                 finalSound?.playSound(sender)
                 GUIManager.openTeamGUI(sender)
             }
@@ -46,7 +46,7 @@ class TeamGuiCommand : SubCommand() {
             return CommandResponse(true)
         }
 
-        foliaLib.scheduler.runNextTick {
+        sender.runOnEntity {
             val finalSound = GuiSound.loadSound(sound)
             finalSound?.playSound(sender)
             GUIManager.openTeamGUI(sender)

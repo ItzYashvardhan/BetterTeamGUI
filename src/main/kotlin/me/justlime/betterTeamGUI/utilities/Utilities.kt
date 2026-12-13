@@ -2,7 +2,6 @@ package me.justlime.betterTeamGUI.utilities
 
 import com.booksaw.betterTeams.Team
 import me.justlime.betterTeamGUI.enums.TeamItem
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamButton
 import me.justlime.betterTeamGUI.pluginInstance
@@ -39,10 +38,10 @@ fun permissionDenied(event: InventoryClickEvent, style: GuiStyleSheet) {
     val noPermissionItem = TeamButton.noPermission ?: GuiItem(Material.BARRIER)
     event.item = noPermissionItem
     event.update(style)
-    foliaLib.scheduler.runLater(Runnable {
+    (event.whoClicked as? Player)?.runOnEntityLater(30) {
         event.item = oldItem
         event.update(style)
-    }, 30)
+    }
 }
 
 fun applyBackground(teamItem: TeamItem, builder: ChestGUIBuilder, enableNav: Boolean = true, onBack: (InventoryClickEvent) -> Unit) {

@@ -6,7 +6,6 @@ import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import com.booksaw.betterTeams.Warp
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamWarpItem
 import me.justlime.betterTeamGUI.utilities.TeamService
@@ -15,6 +14,7 @@ import me.justlime.betterTeamGUI.utilities.applyBackground
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
 import me.justlime.betterTeamGUI.utilities.openAnvilGUI
 import me.justlime.betterTeamGUI.utilities.permissionDenied
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.type.ChestGUI
@@ -52,9 +52,9 @@ fun teamWarp(setting: GuiSetting, team: Team, teamPlayer: TeamPlayer, player: Pl
                             permissionDenied(clickEvent, setting.style)
                             return@addItem
                         }
-                        foliaLib.scheduler.runLater(Runnable {
+                        player.runOnEntityLater(2) {
                             GUIManager.openTeamDeleteWarpGUI(player, warp.name)
-                        }, 2)
+                        }
 
 
                         return@addItem
@@ -65,9 +65,9 @@ fun teamWarp(setting: GuiSetting, team: Team, teamPlayer: TeamPlayer, player: Pl
                     else {
                         (clickEvent.whoClicked as? Player)?.let { player ->
                             if (!warp.hasPassword()) {
-                                foliaLib.scheduler.runAtEntityLater(player, Runnable {
+                                player.runOnEntityLater(2) {
                                     TeamService.warp(player, warp.name)
-                                }, 2)
+                                }
                                 GUIManager.closeInventory(player)
                             } else {
                                 validateAndTeleport(player, warp)
@@ -105,9 +105,9 @@ fun teamWarp(setting: GuiSetting, team: Team, teamPlayer: TeamPlayer, player: Pl
                             } else arrayOf(warpInput)
 
                             TeamService.setWarp(player, args[0], args.getOrNull(1))
-                            foliaLib.scheduler.runLater(Runnable {
+                            player.runOnEntityLater(2) {
                                 reopenGUI()
-                            }, 2)
+                            }
 
                         }
                     }
@@ -157,9 +157,9 @@ fun validateAndTeleport(player: Player, warp: Warp) {
 
     openAnvilGUI(player, title, label, inputItem, outputItem, onInvalidInput, onCancel) { password ->
         if (warp.isCorrectPassword(password)) {
-            foliaLib.scheduler.runAtEntityLater(player, Runnable {
+            player.runOnEntityLater(2) {
                 TeamService.warp(player, warp.name, password)
-            }, 2)
+            }
             GUIManager.closeInventory(player)
         } else {
             val msg = ConfigManager.messages.getString("warp-password-incorrect.chat") ?: ""
@@ -169,4 +169,3 @@ fun validateAndTeleport(player: Player, warp: Warp) {
         }
     }
 }
-

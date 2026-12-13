@@ -3,8 +3,8 @@ package me.justlime.betterTeamGUI.listener
 import com.booksaw.betterTeams.events.InventoryManagement
 import com.booksaw.betterTeams.message.MessageManager
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSound
 import org.bukkit.entity.Player
 import org.bukkit.event.EventHandler
@@ -27,12 +27,12 @@ class InventoryListener : Listener {
 
 
         if (InventoryManagement.adminViewers.containsKey(player)) {
-            foliaLib.scheduler.runAtEntityLater(player, Runnable {
+            player.runOnEntityLater(1) {
                 val sound = ConfigManager.sound.getString("open-gui", "BLOCK.NOTE_BLOCK.CHIME, 2.0") ?: "BLOCK.NOTE_BLOCK.CHIME, 2.0"
                 val finalSound = GuiSound.loadSound(sound)
                 finalSound?.playSound(player)
                 GUIManager.openTeamGUI(player)
-            }, 1L)
+            }
         }
     }
 }

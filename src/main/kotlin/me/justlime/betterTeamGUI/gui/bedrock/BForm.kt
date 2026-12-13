@@ -5,9 +5,10 @@ import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import me.justlime.betterTeamGUI.config.Config
 import me.justlime.betterTeamGUI.config.FormService
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
-import me.justlime.betterTeamGUI.pluginInstance
+import me.justlime.betterTeamGUI.utilities.runOnEntity
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
+import me.justlime.betterTeamGUI.utilities.teleportFoliaSafe
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.configuration.ConfigurationSection
@@ -39,17 +40,21 @@ object BForm {
 
         // Handle the response.
         form.validResultHandler { response ->
-            val teamName = response.next<String>() ?: ""
-            if (teamName.trim().isBlank()) {
-                player.sendMessage("Team name cannot be empty!")
-                // Reopen the form so the player can try again.
-                openTeamListForm(player)
-            } else {
-                // Execute the command with the provided team name.
-                player.performCommand("team create $teamName")
-                foliaLib.scheduler.runLater(Runnable {
-                    GUIManager.openTeamGUI(player)
-                }, 4)
+            // Floodgate answers on the packet thread, which on Folia is not the region that
+            // owns the player, so every action is re-scheduled onto that region first.
+            player.runOnEntity {
+                val teamName = response.next<String>() ?: ""
+                if (teamName.trim().isBlank()) {
+                    player.sendMessage("Team name cannot be empty!")
+                    // Reopen the form so the player can try again.
+                    openTeamListForm(player)
+                } else {
+                    // Execute the command with the provided team name.
+                    player.performCommand("team create $teamName")
+                    player.runOnEntityLater(4) {
+                        GUIManager.openTeamGUI(player)
+                    }
+                }
             }
         }.build()
         api.getPlayer(player.uniqueId).sendForm(form)
@@ -65,10 +70,12 @@ object BForm {
         val form = ModalForm.builder().title(FormService.applyLocalPlaceHolder(title, team, teamPlayer)).content(
             text.joinToString("\n") { FormService.applyLocalPlaceHolder(it, team, teamPlayer) }).button1(confirm).button2(cancel)
         form.validResultHandler { response ->
-            if (response.clickedButtonId() == 0) {
-                player.performCommand("team leave")
-            } else {
-                openTeamForm(player)
+            player.runOnEntity {
+                if (response.clickedButtonId() == 0) {
+                    player.performCommand("team leave")
+                } else {
+                    openTeamForm(player)
+                }
             }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
@@ -100,7 +107,7 @@ object BForm {
 
         form.validResultHandler { response ->
             val buttonIndex = response.clickedButtonId()
-            actions.getOrNull(buttonIndex)?.invoke()
+            player.runOnEntity { actions.getOrNull(buttonIndex)?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
 
@@ -161,7 +168,7 @@ object BForm {
 
         form.validResultHandler { response ->
             val buttonIndex = response.clickedButtonId()
-            actions.getOrNull(buttonIndex)?.invoke()
+            player.runOnEntity { actions.getOrNull(buttonIndex)?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
 
@@ -190,7 +197,7 @@ object BForm {
 
         form.validResultHandler { response ->
             val buttonIndex = response.clickedButtonId()
-            actions.getOrNull(buttonIndex)?.invoke()
+            player.runOnEntity { actions.getOrNull(buttonIndex)?.invoke() }
         }
 
         api.getPlayer(player.uniqueId).sendForm(form)
@@ -224,7 +231,7 @@ object BForm {
             openTeamForm(player)
         }.let { actions.add(it) }
         form.validResultHandler { response ->
-            actions.getOrNull(response.clickedButtonId())?.invoke()
+            player.runOnEntity { actions.getOrNull(response.clickedButtonId())?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
     }
@@ -277,7 +284,7 @@ object BForm {
             openTeamForm(player)
         }.let { actions.add(it) }
         form.validResultHandler { response ->
-            actions.getOrNull(response.clickedButtonId())?.invoke()
+            player.runOnEntity { actions.getOrNull(response.clickedButtonId())?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
 
@@ -291,13 +298,15 @@ object BForm {
             val btn1 = confirmSection.getString("button1") ?: "Yes"
             val btn2 = confirmSection.getString("button2") ?: "No"
             val confirmedForm = SimpleForm.builder().title(title).content(text).button(btn1).button(btn2).validResultHandler { response ->
-                if (response.clickedButtonId() == 0) {
-                    action()
-                    Bukkit.getScheduler().runTaskLater((pluginInstance), Runnable {
-                        openTeamMemberForm(player, team)
-                    }, 10)
-                } else {
-                    openTeamMemberManagementForm(player, member, team)
+                player.runOnEntity {
+                    if (response.clickedButtonId() == 0) {
+                        action()
+                        player.runOnEntityLater(10) {
+                            openTeamMemberForm(player, team)
+                        }
+                    } else {
+                        openTeamMemberManagementForm(player, member, team)
+                    }
                 }
             }
 
@@ -338,7 +347,7 @@ object BForm {
         }.let { actions.add(it) }
 
         form.validResultHandler { response ->
-            actions.getOrNull(response.clickedButtonId())?.invoke()
+            player.runOnEntity { actions.getOrNull(response.clickedButtonId())?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
 
@@ -360,16 +369,16 @@ object BForm {
             openTeamForm(teamPlayer.player as Player)
         }
         form.validResultHandler { response ->
+            val player = teamPlayer.player as Player
+            player.runOnEntity {
+                val index = response.clickedButtonId()
+                if (index in warps.indices) {
+                    player.teleportFoliaSafe(warps[index].location)
+                }
 
-            val index = response.clickedButtonId()
-            if (index in warps.indices) {
-                foliaLib.scheduler.runLater(Runnable {
-                    (teamPlayer.player as Player).teleport(warps[index].location)
-                }, 4)
-            }
-
-            if (response.clickedButtonId() == warps.size) {
-                openTeamForm(teamPlayer.player as Player)
+                if (response.clickedButtonId() == warps.size) {
+                    openTeamForm(player)
+                }
             }
         }
 
@@ -395,7 +404,7 @@ object BForm {
             openTeamForm(player)
         }.let { actions.add(it) }
         transactionForm.validResultHandler { response ->
-            actions.getOrNull(response.clickedButtonId())?.invoke()
+            player.runOnEntity { actions.getOrNull(response.clickedButtonId())?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(transactionForm)
     }
@@ -407,9 +416,11 @@ object BForm {
         val placeholder = Config.TeamBalanceForm.placeholder
         val form = CustomForm.builder().title(FormService.applyLocalPlaceHolder(title, team, teamPlayer)).input(label, placeholder)
         form.validResultHandler { response ->
-            val price = response.next<String>()?.toIntOrNull()
-            if (price != null) {
-                player.performCommand("team withdraw $price")
+            player.runOnEntity {
+                val price = response.next<String>()?.toIntOrNull()
+                if (price != null) {
+                    player.performCommand("team withdraw $price")
+                }
             }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
@@ -422,9 +433,11 @@ object BForm {
         val placeholder = Config.TeamBalanceForm.placeholder
         val form = CustomForm.builder().title(FormService.applyLocalPlaceHolder(title, team, teamPlayer)).input(label, placeholder)
         form.validResultHandler { response ->
-            val price = response.next<String>()?.toIntOrNull()
-            if (price != null) {
-                player.performCommand("team deposit $price")
+            player.runOnEntity {
+                val price = response.next<String>()?.toIntOrNull()
+                if (price != null) {
+                    player.performCommand("team deposit $price")
+                }
             }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
@@ -450,7 +463,7 @@ object BForm {
             openTeamMemberForm(player, team)
         }.let { actions.add(it) }
         form.validResultHandler { response ->
-            actions.getOrNull(response.clickedButtonId())?.invoke()
+            player.runOnEntity { actions.getOrNull(response.clickedButtonId())?.invoke() }
         }
         api.getPlayer(player.uniqueId).sendForm(form)
     }

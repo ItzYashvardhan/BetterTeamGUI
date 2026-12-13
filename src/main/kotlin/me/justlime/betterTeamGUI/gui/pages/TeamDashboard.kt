@@ -4,7 +4,6 @@ import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamDashboardItem
 import me.justlime.betterTeamGUI.gui.items.TeamMoneyItem
@@ -13,6 +12,7 @@ import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
 import me.justlime.betterTeamGUI.utilities.openAnvilGUI
 import me.justlime.betterTeamGUI.utilities.permissionDenied
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.type.ChestGUI
@@ -83,10 +83,10 @@ fun teamDashboard(setting: GuiSetting, player: Player, team: Team, teamPlayer: T
                         val oldItem = it.item
                         it.item = homeItem
                         it.update()
-                        foliaLib.scheduler.runLater(Runnable {
+                        player.runOnEntityLater(30) {
                             it.item = oldItem
                             it.update(setting.style)
-                        }, 30)
+                        }
                         return@setItem
                     }
                     GUIManager.openTeamDeleteHomeGUI(player)
@@ -103,10 +103,10 @@ fun teamDashboard(setting: GuiSetting, player: Player, team: Team, teamPlayer: T
                         val oldItem = it.item
                         it.item = homeItem
                         it.update()
-                        foliaLib.scheduler.runLater(Runnable {
+                        player.runOnEntityLater(30) {
                             it.item = oldItem
                             it.update(setting.style)
-                        }, 30)
+                        }
                         return@setItem
                     }
                     TeamService.teleportToHome(player)
@@ -226,6 +226,5 @@ fun depositOrWithdrawMoneyAnvilUI(player: Player, isReceiving: Boolean = false) 
     }
 
 }
-
 
 

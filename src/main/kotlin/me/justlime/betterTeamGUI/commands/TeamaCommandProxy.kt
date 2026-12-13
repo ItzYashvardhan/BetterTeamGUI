@@ -1,9 +1,9 @@
 package me.justlime.betterTeamGUI.commands
 
 import me.justlime.betterTeamGUI.BetterTeamGUI
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.utilities.ConsoleMessage
 import me.justlime.betterTeamGUI.utilities.TeamService
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.enums.AnsiColor
 import net.justlime.limeframegui.manager.GuiManager
 import net.justlime.limeframegui.registry.component.SoundRegistry
@@ -25,7 +25,7 @@ class TeamaCommandProxy(name: String, private val originalCommand: Command) :
     override fun execute(sender: CommandSender, label: String, args: Array<out String>): Boolean {
         // If it's a player running "/teama" or "/teamadmin" with no arguments
         if (args.isEmpty() && sender is Player) {
-            foliaLib.scheduler.runNextTick {
+            sender.runOnEntity {
                 GuiManager.open(sender, "admin/teamadmin_view")
             }
             return true

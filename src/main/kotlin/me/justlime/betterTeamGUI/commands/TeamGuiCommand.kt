@@ -2,7 +2,7 @@ package me.justlime.betterTeamGUI.commands
 
 import com.booksaw.betterTeams.CommandResponse
 import com.booksaw.betterTeams.commands.SubCommand
-import me.justlime.betterTeamGUI.foliaLib
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.models.registry.GuiSound
 import net.justlime.limeframegui.registry.component.SoundRegistry
 import org.bukkit.command.CommandSender
@@ -18,7 +18,7 @@ class TeamGuiCommand : SubCommand() {
 //                CommandService.sendMessage(sender, message)
                 return CommandResponse(true)
             }
-            foliaLib.scheduler.runNextTick {
+            sender.runOnEntity {
 //                GuiSound.playPack(sender, sound)
 //                GUIManager.openTeamGUI(sender)
             }
@@ -43,7 +43,7 @@ class TeamGuiCommand : SubCommand() {
             return CommandResponse(true)
         }
 
-        foliaLib.scheduler.runNextTick {
+        sender.runOnEntity {
             GuiSound.playPack(sender, sound)
 //            GUIManager.openTeamGUI(sender)
         }

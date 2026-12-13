@@ -4,7 +4,8 @@ import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import com.booksaw.betterTeams.events.InventoryManagement
-import me.justlime.betterTeamGUI.foliaLib
+import me.justlime.betterTeamGUI.utilities.runOnEntity
+import me.justlime.betterTeamGUI.utilities.teleportFoliaSafe
 import net.justlime.limeframegui.manager.GuiManager
 import net.justlime.limeframegui.registry.component.PlaceholderRegistry
 import net.justlime.limeframegui.registry.gui.ListPopulatorRegistry
@@ -208,7 +209,7 @@ object AdminPickerManager {
                 handleTeamSelection(resp.player, team)
             } else {
                 if (team.teamHome != null) {
-                    resp.player.teleport(team.teamHome)
+                    resp.player.teleportFoliaSafe(team.teamHome)
                     try {
                         resp.player.playSound(resp.player.location, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f)
                     } catch (_: Exception) {}
@@ -237,7 +238,7 @@ object AdminPickerManager {
         SafeActionRegistry.register("admin_team_action_tp") { resp ->
             val team = selectedTeam[resp.player.uniqueId]
             if (team?.teamHome != null) {
-                resp.player.teleport(team.teamHome)
+                resp.player.teleportFoliaSafe(team.teamHome)
                 try {
                     resp.player.playSound(resp.player.location, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f)
                 } catch (_: Exception) {}
@@ -391,7 +392,7 @@ object AdminPickerManager {
             val tp = selectedMember[resp.player.uniqueId]
             val onlineTarget = tp?.player?.player
             if (onlineTarget != null && onlineTarget.isOnline) {
-                resp.player.teleport(onlineTarget)
+                resp.player.teleportFoliaSafe(onlineTarget.location)
                 try {
                     resp.player.playSound(resp.player.location, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f)
                 } catch (_: Exception) {}
@@ -453,7 +454,7 @@ object AdminPickerManager {
 
     fun openTeamEchest(player: Player, team: Team) {
         player.closeInventory()
-        foliaLib.scheduler.runNextTick { _ ->
+        player.runOnEntity {
             InventoryManagement.adminViewers[player] = team
             player.openInventory(team.echest)
             try {
@@ -486,7 +487,7 @@ object AdminPickerManager {
             }
             TeamPickerIntent.TELEPORT -> {
                 if (team.teamHome != null) {
-                    player.teleport(team.teamHome)
+                    player.teleportFoliaSafe(team.teamHome)
                     try {
                         player.playSound(player.location, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f)
                     } catch (_: Exception) {}

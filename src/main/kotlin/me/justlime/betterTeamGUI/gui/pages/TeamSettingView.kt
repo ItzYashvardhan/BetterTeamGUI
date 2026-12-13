@@ -3,7 +3,6 @@ package me.justlime.betterTeamGUI.gui.pages
 import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamSettingItem
 import me.justlime.betterTeamGUI.utilities.TeamService
@@ -11,6 +10,7 @@ import me.justlime.betterTeamGUI.utilities.applyBackground
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
 import me.justlime.betterTeamGUI.utilities.openAnvilGUI
 import me.justlime.betterTeamGUI.utilities.permissionDenied
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.type.ChestGUI
@@ -56,9 +56,9 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
 
             openAnvilGUI(player, title, label, inputItem, outputItem, { }, reopenGUI) { newDescription ->
                 TeamService.setDescription(player, newDescription)
-                foliaLib.scheduler.runLater(Runnable {
+                player.runOnEntityLater(2) {
                     reopenGUI()
-                }, 2)
+                }
             }
         }
     }
@@ -80,9 +80,9 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
 
             openAnvilGUI(player, title, label, inputItem, outputItem, {}, reopenGUI) { newTag ->
                 TeamService.setTag(player, newTag)
-                foliaLib.scheduler.runLater(Runnable {
+                player.runOnEntityLater(2) {
                     reopenGUI()
-                }, 2)
+                }
             }
         }
     }
@@ -138,9 +138,9 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
 
             openAnvilGUI(player, title, label, inputItem, outputItem, {}, reopenGUI) { newTitle ->
                 TeamService.setTitle(player, newTitle)
-                foliaLib.scheduler.runLater(Runnable {
+                player.runOnEntityLater(2) {
                     reopenGUI()
-                }, 2)
+                }
             }
         }
     }
@@ -155,9 +155,9 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
         }
         // Toggle friendly fire
         TeamService.togglePvp(player)
-        foliaLib.scheduler.runLater(Runnable {
+        player.runOnEntityLater(4) {
             GUIManager.openTeamSettingGUI(player)
-        }, 4)
+        }
     }
 
     // Rename
@@ -180,9 +180,9 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
 
             openAnvilGUI(player, title, label, inputItem, outputItem, {}, reopenGUI) { newName ->
                 TeamService.rename(player, newName)
-                foliaLib.scheduler.runLater(Runnable {
+                player.runOnEntityLater(2) {
                     reopenGUI()
-                }, 2)
+                }
             }
         }
     }
@@ -194,7 +194,6 @@ fun teamSettingView(setting: GuiSetting, player: Player, team: Team, teamPlayer:
     }
 
 }
-
 
 
 

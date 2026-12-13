@@ -1,7 +1,6 @@
 package me.justlime.betterTeamGUI.utilities
 
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.pluginInstance
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.models.GuiSound
@@ -68,18 +67,18 @@ fun openAnvilGUI(player: Player, title: Component, label: Component, inputItem: 
                 val msg = ConfigManager.messages.getString("empty-input.chat") ?: ""
                 val componentMsg = applyMiniColor(msg)
                 adventure.player(player).sendMessage(componentMsg)
-                foliaLib.scheduler.runLater(Runnable {
+                player.runOnEntityLater(30) {
                     openAnvilGUI(player, title, label, inputItem, outputItem, onInvalidInput, onCancel, onConfirm)
-                }, 30)
+                }
                 return@onClick listOf(AnvilGUI.ResponseAction.close())
             }
             submitSound?.playSound(player)
             onConfirm(userInput)
             return@onClick listOf(AnvilGUI.ResponseAction.close())
         }.onClose {
-            foliaLib.scheduler.runLater(Runnable {
+            player.runOnEntityLater(3) {
                 onCancel()
-            }, 3)
+            }
         }.open(player)
     } catch (_: Throwable) {
         //Silently fail
@@ -97,6 +96,5 @@ fun applyMiniColor(message: String): Component {
     // Parse and re-serialize using MiniMessage to normalize
     return miniMessage.deserialize(replaced)
 }
-
 
 

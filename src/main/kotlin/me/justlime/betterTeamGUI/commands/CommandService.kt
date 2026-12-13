@@ -3,13 +3,13 @@ package me.justlime.betterTeamGUI.commands
 import com.booksaw.betterTeams.Team
 import me.justlime.betterTeamGUI.config.Config
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.pluginInstance
 import me.justlime.betterTeamGUI.utilities.ConsoleMessage
 import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.adventure
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 
@@ -73,7 +73,7 @@ object CommandService {
             sendMessage(sender, msg)
             return
         }
-        foliaLib.scheduler.runNextTick {
+        sender.runOnEntity {
             GUIManager.openTeamViewerGUI(sender, teamToView)
         }
 

@@ -2,7 +2,6 @@ package me.justlime.betterTeamGUI.gui.pages
 
 import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.TeamButton
 import me.justlime.betterTeamGUI.gui.items.TeamListItem
@@ -10,6 +9,7 @@ import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.applyBackground
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
 import me.justlime.betterTeamGUI.utilities.openAnvilGUI
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.type.ChestGUI
@@ -156,9 +156,9 @@ fun teamList(setting: GuiSetting, player: Player, state: TeamListState = TeamLis
                     onCancel = { GUIManager.openTeamListGUI(player) },
                     onConfirm = { teamName ->
                         TeamService.createTeam(player, teamName)
-                        foliaLib.scheduler.runLater(Runnable {
+                        player.runOnEntityLater(4) {
                             GUIManager.openTeamGUI(player)
-                        }, 4)
+                        }
                     })
             }
         }

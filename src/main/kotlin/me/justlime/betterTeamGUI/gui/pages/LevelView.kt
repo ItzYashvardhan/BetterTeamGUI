@@ -5,12 +5,12 @@ import com.booksaw.betterTeams.PlayerRank
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.LevelItem
 import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.applyBackground
 import me.justlime.betterTeamGUI.utilities.permissionDenied
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.type.ChestGUI
 import org.bukkit.entity.Player
@@ -67,9 +67,9 @@ fun teamLevel(setting: GuiSetting, player: Player, team: Team, teamPlayer: TeamP
                         return@addItem
                     }
                     TeamService.promoteTeam(player)
-                    foliaLib.scheduler.runLater(Runnable {
+                    player.runOnEntityLater(2) {
                         GUIManager.openTeamLevelGUI(player, team)
-                    }, 2)
+                    }
                 }
             }
         }
@@ -136,4 +136,3 @@ private fun getLevelData(level: Int): TeamLevel? {
         requiredType = requiredType
     )
 }
-

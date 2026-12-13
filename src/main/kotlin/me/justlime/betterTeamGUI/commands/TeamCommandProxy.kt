@@ -1,11 +1,11 @@
 package me.justlime.betterTeamGUI.commands
 
 import me.justlime.betterTeamGUI.config.ConfigManager
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.pluginInstance
 import me.justlime.betterTeamGUI.utilities.ConsoleMessage
 import me.justlime.betterTeamGUI.utilities.TeamService
+import me.justlime.betterTeamGUI.utilities.runOnEntity
 import net.justlime.limeframegui.models.GuiSound
 import org.bukkit.Bukkit
 import org.bukkit.command.Command
@@ -26,7 +26,7 @@ class TeamCommandProxy(name: String, private val originalCommand: Command) : Com
         if (args.isEmpty() && sender is Player) {
             val sound = ConfigManager.sound.getString("open-gui", "BLOCK.NOTE_BLOCK.CHIME, 2.0") ?: "BLOCK.NOTE_BLOCK.CHIME, 2.0"
             val finalSound = GuiSound.loadSound(sound)
-            foliaLib.scheduler.runNextTick {
+            sender.runOnEntity {
                 finalSound?.playSound(sender)
                 GUIManager.openTeamGUI(sender)
             }

@@ -4,7 +4,6 @@ import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import me.justlime.betterTeamGUI.config.ConfigManager
 import me.justlime.betterTeamGUI.enums.JGui
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -126,9 +125,9 @@ object TeamService {
 
     fun disbandTeam(player: Player) {
         player.performCommand("$command disband")
-        foliaLib.scheduler.runLater(Runnable {
+        player.runOnEntityLater(4) {
             player.performCommand("$command disband")
-        }, 4)
+        }
     }
 
     fun createTeam(player: Player, teamName: String) {
@@ -138,9 +137,9 @@ object TeamService {
     fun setTeamColor(player: Player, color: String) {
         //string get like blue, red
         player.performCommand("$command color $color")
-        foliaLib.scheduler.runLater(Runnable {
+        player.runOnEntityLater(4) {
             GUIManager.openTeamSettingGUI(player)
-        }, 4)
+        }
     }
 
     fun promote(player: Player, targetPlayer: TeamPlayer) {

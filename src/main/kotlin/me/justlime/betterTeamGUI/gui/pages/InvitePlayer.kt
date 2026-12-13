@@ -1,13 +1,13 @@
 package me.justlime.betterTeamGUI.gui.pages
 
 import com.booksaw.betterTeams.Team
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.GUIManager
 import me.justlime.betterTeamGUI.gui.items.InviteViewItem
 import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.applyBackground
 import me.justlime.betterTeamGUI.utilities.applyMiniColor
 import me.justlime.betterTeamGUI.utilities.openAnvilGUI
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import net.justlime.limeframegui.models.GuiSetting
 import net.justlime.limeframegui.models.GuiItem
 import net.justlime.limeframegui.type.ChestGUI
@@ -92,9 +92,9 @@ fun inviteView(setting: GuiSetting, player: Player, team: Team, searchQuery: Str
                 addItem(inviteItem) {
                     if (!team.isInvited(targetPlayer.uniqueId)) {
                         TeamService.invitePlayer(player, targetPlayer.name)
-                        foliaLib.scheduler.runLater(Runnable {
+                        player.runOnEntityLater(3) {
                             GUIManager.openInvitePlayerGUI(player, team)
-                        }, 3)
+                        }
                     }
                 }
             }

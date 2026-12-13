@@ -3,13 +3,13 @@ package me.justlime.betterTeamGUI.gui
 import com.booksaw.betterTeams.Team
 import com.booksaw.betterTeams.TeamPlayer
 import me.justlime.betterTeamGUI.config.FormService
-import me.justlime.betterTeamGUI.foliaLib
 import me.justlime.betterTeamGUI.gui.bedrock.BForm
 import me.justlime.betterTeamGUI.gui.items.*
 import me.justlime.betterTeamGUI.gui.pages.*
 import me.justlime.betterTeamGUI.pluginInstance
 import me.justlime.betterTeamGUI.utilities.TeamService
 import me.justlime.betterTeamGUI.utilities.isBedrockPlayer
+import me.justlime.betterTeamGUI.utilities.runOnEntityLater
 import org.bukkit.Material
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.enchantments.Enchantment
@@ -84,9 +84,9 @@ object GUIManager {
     }
 
     fun closeInventory(player: Player) {
-        foliaLib.scheduler.runLater(Runnable {
+        player.runOnEntityLater(2) {
             player.closeInventory()
-        }, 2)
+        }
     }
 
     //USING New LimeFrameGUI
